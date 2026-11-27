@@ -25,9 +25,9 @@ Zuletzt aktualisiert: 27.11.2026 (Sitzung 2)
 
 ## Repo-Situation
 
-- `origin` = `github.com/ed-donner/accountable` (Eds Repo, kein Push möglich). Noch **kein Fork** und kein Remote `fork`.
+- `origin` = `github.com/ed-donner/accountable` (Eds Repo, kein Push möglich). Fork `github.com/martinho22/accountable` angelegt (Frage 22), Remote `fork` eingetragen. Erster Push abgelehnt (`fetch first`): Ed hat 15 neue Commits, Fork = Eds aktuelles `main` (`75e4482`). Keine Überschneidung der Dateien.
 - Lokales `main` ist 2 Commits vor `origin/main` (`845b726` „Day 2 setup by ML“, `2d39387` „Git-Lernprotokoll angelegt“), beide mit noreply-Adresse, nicht gepusht.
-- `Chat.md` und `Chat-compact.md` sind geändert und **noch nicht committet**.
+- Lokales `main` zusätzlich mit `3024930` „Lernprotokoll: Sitzung 2 …“ (3 Commits vor `origin/main`).
 
 ## Offene Punkte
 
@@ -37,7 +37,7 @@ Zuletzt aktualisiert: 27.11.2026 (Sitzung 2)
 
 ## Nächste Schritte
 
-1. **Als Nächstes:** Lernender committet selbst (`!git add -A && git commit -m "Lernprotokoll: Sitzung 2 …"`) → mit `git log` prüfen (noreply-Adresse?) → Fork im Browser (Anleitung Frage 11) → `git remote add fork https://github.com/martinho22/accountable.git` → `git remote -v` → `git push -u fork main`. Nächste Frage: 21.
+1. **Als Nächstes:** Committet (`3024930`, Frage 21, alle 3 lokalen Commits mit noreply) → Fork ✓ → Remote `fork` ✓ → Push abgelehnt (Frage 23) → Lernender: commit → `git pull --no-rebase --no-edit origin main` → `git push -u fork main`. Nächste Frage: 24.
 2. Git vs. GitHub (Unterschied)
 3. Commit auch einmal über die VS-Code-Oberfläche machen (+ und ✓)
 4. Push / Pull, eigene Branches

@@ -717,3 +717,92 @@ Wichtig: Was einmal gepusht ist, bleibt in der Historie des Forks, auch nach ein
 - [x] Git-Guide des Kurses gesichtet (`course/for_agents/AGENT_GIT_GUIDE.md`)
 - [ ] Fork anlegen, Remote `fork` hinzufügen, erster Push
 - [ ] Push / Pull, Remote, Branches
+
+### Frage 21
+
+> (Bash-Modus) Commit, Korrektur der Nachricht und Kontrolle:
+> `git add -A && git commit -m "…"` (Nachricht versehentlich auf zwei Zeilen) → `64053c0`
+> `git commit --amend -m "Lernprotokoll: Sitzung 2 (Git-Guide, Datenschutz, noreply-Adresse)"` → `3024930`
+> `git log --format='%h %an <%ae> | %s' -3` → alle drei Commits mit `<noreply-adresse>`
+
+#### Antwort
+
+Der Commit hat geklappt. Ein Zeilenumbruch **innerhalb** der Anführungszeichen führt nicht zu einem Fehler, weil die Shell wartet, bis die Anführungszeichen geschlossen sind. Die Nachricht enthielt dadurch aber einen Umbruch und Leerzeichen. Mit `git commit --amend -m "…"` wurde sie korrigiert. Der Hash änderte sich (`64053c0` → `3024930`), das Datum blieb (`--amend` behält es, nur `--reset-author` setzt es neu).
+
+Kontrolle: Alle 3 lokalen Commits haben die noreply-Adresse. **Datenschutz-Konzept vollständig umgesetzt.** `&lt;`/`&gt;` in der Chat-Ausgabe ist nur die Darstellung von `<`/`>`.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `git log --format` | Eigenes Ausgabeformat: `%h` kurzer Hash, `%an` Autorname, `%ae` Autor-E-Mail, `%s` Betreff. |
+| `--amend -m` | Ersetzt den letzten Commit mit neuer Nachricht. |
+
+### Frage 22
+
+> Fork ist angelegt
+
+#### Antwort
+
+Der Fork `https://github.com/martinho22/accountable` existiert auf GitHub. Schritt 2: das Remote eintragen (Lernender tippt selbst).
+
+```text
+!git remote add fork https://github.com/martinho22/accountable.git
+!git remote -v
+```
+
+`git remote add` schreibt nur eine Adresse in `.git/config` und lädt nichts hoch. `git remote -v` sollte danach vier Zeilen zeigen: `origin` (Eds Repo) und `fork` (eigener Fork), jeweils mit `(fetch)` und `(push)`.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `(fetch)` | Adresse, von der Git holt (`git fetch`, `git pull`). |
+| `(push)` | Adresse, zu der Git hochlädt (`git push`). |
+
+### Frage 23
+
+> (Bash-Modus) `git remote add fork https://github.com/martinho22/accountable.git` (keine Ausgabe), `git remote -v` → `fork` und `origin` je mit `(fetch)`/`(push)`. Danach `git push -u fork main`:
+>
+> ```text
+>  ! [rejected]        main -> main (fetch first)
+> hint: Updates were rejected because the remote contains work that you do not
+> hint: have locally. ... use 'git pull' before pushing again.
+> ```
+
+#### Antwort
+
+Remote `fork` ist eingetragen. Vor dem Push zeigte die Prüfung: kein GitHub CLI, kein Schlüsselbund-Eintrag. Claude Code läuft aber in VS Code, dessen Anmeldehilfe (`GIT_ASKPASS`) die Browser-Anmeldung übernimmt. Die Anmeldung hat geklappt.
+
+Der Push wurde **abgelehnt** – kein Fehler des Lernenden. `git fetch origin` / `git fetch fork` (holt nur Infos, ändert nichts Lokales) zeigte:
+
+```text
+                 ┌─ 845b726 ── 2d39387 ── 3024930      ← main (lokal)
+369f344 ─────────┤
+                 └─ … 15 Commits von Ed … ── 75e4482   ← origin/main = fork/main
+```
+
+Ed hat seit dem Klonen 15 Commits gemacht. Der heute angelegte Fork enthält sie, das lokale `main` nicht. Die Linien sind auseinandergelaufen, Git verweigert den Push, um nichts zu überschreiben. Keine Datei wurde von beiden geändert → keine Konflikte zu erwarten.
+
+Lösung laut Kurs-Guide:
+
+```text
+!git add -A && git commit -m "Lernprotokoll: Frage 22-23 (Fork, Remote, erster Push)"
+!git pull --no-rebase --no-edit origin main
+!git push -u fork main
+```
+
+`--no-rebase` = zusammenführen per Merge-Commit (eigene Commits bleiben unverändert). `--no-edit` = Standard-Merge-Nachricht, kein Editor (der im `!`-Modus nicht funktioniert).
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `[rejected] (fetch first)` | Push abgelehnt, weil das Remote Commits hat, die lokal fehlen. |
+| `git fetch` | Holt neue Commits/Branches vom Remote in `origin/…` bzw. `fork/…`, ändert aber weder Dateien noch eigene Branches. |
+| auseinandergelaufene Branches | Beide Seiten haben seit einem gemeinsamen Commit eigene neue Commits. |
+| `git pull` | `git fetch` + Zusammenführen in den aktuellen Branch. |
+| `--no-rebase` | Pull per Merge statt per Rebase. |
+| Merge-Commit | Commit mit zwei Eltern, der zwei Linien zusammenführt. |
+| `-u` (upstream) | Verknüpft lokalen Branch mit Remote-Branch; `git status` zeigt dann vor/hinter. |
+| `GIT_ASKPASS` | Hilfsprogramm, das Git nach Zugangsdaten fragt; in VS Code öffnet es die Browser-Anmeldung. |
