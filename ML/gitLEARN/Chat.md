@@ -706,18 +706,6 @@ Wichtig: Was einmal gepusht ist, bleibt in der Historie des Forks, auch nach ein
 | `git rm --cached` | Entfernt eine Datei aus Git, lässt sie aber auf der Festplatte. |
 | Historie | Alle Commits eines Repos; gepushte Inhalte bleiben dort sichtbar. |
 
----
-
-## Lernfortschritt / nächste Themen
-
-- [ ] Was ist Git, was ist GitHub? (Unterschied)
-- [x] Repository, Working Directory, Staging Area, Commit
-- [ ] Die Source-Control-Ansicht in VS Code
-- [x] Erster eigener Commit (diese Datei + `AGENTS.md`)
-- [x] Git-Guide des Kurses gesichtet (`course/for_agents/AGENT_GIT_GUIDE.md`)
-- [ ] Fork anlegen, Remote `fork` hinzufügen, erster Push
-- [ ] Push / Pull, Remote, Branches
-
 ### Frage 21
 
 > (Bash-Modus) Commit, Korrektur der Nachricht und Kontrolle:
@@ -806,3 +794,72 @@ Lösung laut Kurs-Guide:
 | Merge-Commit | Commit mit zwei Eltern, der zwei Linien zusammenführt. |
 | `-u` (upstream) | Verknüpft lokalen Branch mit Remote-Branch; `git status` zeigt dann vor/hinter. |
 | `GIT_ASKPASS` | Hilfsprogramm, das Git nach Zugangsdaten fragt; in VS Code öffnet es die Browser-Anmeldung. |
+
+### Frage 24
+
+> (Bash-Modus) `git add -A && git commit -m "Lernprotokoll: Frage 22-23 (Fork, Remote, erster Push)"` → `5058c1e`
+
+#### Antwort
+
+Commit erfolgreich. Keine offenen Änderungen mehr, der Pull kann kommen.
+
+### Frage 25
+
+> (Bash-Modus) `git pull --no-rebase --no-edit origin main` → `Merge made by the 'ort' strategy.`, 16 Dateien, 988 Zeilen hinzu
+
+#### Antwort
+
+Merge ohne Konflikte. Ausgabe lesen:
+
+| Zeile | Bedeutung |
+| --- | --- |
+| `* branch main -> FETCH_HEAD` | Eds `main` wurde geholt und kurz als `FETCH_HEAD` abgelegt. |
+| `Merge made by the 'ort' strategy.` | Merge-Commit erstellt; `ort` = Gits Standard-Merge-Verfahren. |
+| Dateiliste mit `+++` / `-` | Hinzugefügte/entfernte Zeilen pro Datei. |
+| `create mode 100644` | Neue Dateien (v. a. `community_contributions/` anderer Teilnehmer). |
+
+Ed hat auch `course/for_agents/AGENT_GIT_GUIDE.md` geändert (8 Zeilen), später mit `git diff` ansehen.
+
+### Frage 26
+
+> (Bash-Modus) `git push -u fork main`
+>
+> ```text
+> To https://github.com/martinho22/accountable.git
+>    75e4482..5fc2a2a  main -> main
+> branch 'main' set up to track 'fork/main'.
+> ```
+
+#### Antwort
+
+**Erster Push erfolgreich – Übung 2 abgeschlossen.** Der Fork stand auf `75e4482` (Eds Stand) und steht jetzt auf `5fc2a2a` (Merge-Commit). `-u` hat `main` mit `fork/main` verknüpft.
+
+Kontrolle (nur lesend): Alle 5 eigenen Commits im Fork haben die noreply-Adresse, die berufliche Adresse kommt 0-mal vor. `git status -sb` zeigt `## main...fork/main` = gleicher Stand, nichts vor oder hinter.
+
+```text
+369f344 ─┬─ 845b726 ── 2d39387 ── 3024930 ── 5058c1e ─┐
+         └─ … 15 Commits von Ed … ── 75e4482 ─────────┴── 5fc2a2a  ← main = fork/main
+```
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `FETCH_HEAD` | Temporärer Name für das zuletzt Geholte. |
+| `ort` | Standard-Merge-Strategie von Git. |
+| `alt..neu main -> main` | Push-Ausgabe: Remote-Branch wurde von `alt` auf `neu` vorgerückt. |
+| `git status -sb` | Kurzstatus mit Branch und Tracking-Info (`[ahead n]`, `[behind n]`). |
+
+---
+
+## Lernfortschritt / nächste Themen
+
+- [ ] Was ist Git, was ist GitHub? (Unterschied)
+- [x] Repository, Working Directory, Staging Area, Commit
+- [ ] Die Source-Control-Ansicht in VS Code
+- [x] Erster eigener Commit (diese Datei + `AGENTS.md`)
+- [x] Git-Guide des Kurses gesichtet (`course/for_agents/AGENT_GIT_GUIDE.md`)
+- [x] Datenschutz: noreply-Adresse, Commits umschreiben (`rebase --exec`, `--amend`)
+- [x] Fork anlegen, Remote `fork` hinzufügen, erster Push
+- [x] Eds Updates holen (`git pull --no-rebase origin main`, Merge)
+- [ ] Push / Pull, Remote, Branches
