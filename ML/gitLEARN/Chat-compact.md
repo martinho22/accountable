@@ -1,45 +1,43 @@
 # Git-Lernstand (kompakt)
 
 Kurzfassung von `Chat.md`. Claude liest bei Sitzungsstart nur diese Datei.
-Zuletzt aktualisiert: 27.11.2026 (Sitzung 1)
+Zuletzt aktualisiert: 27.11.2026 (Sitzung 2)
 
 ## Über den Lernenden
 
 - Anfänger bei Git, GitHub und Git in VS Code.
 - Möchte Schritt für Schritt auf Deutsch lernen und alles nachvollziehen können.
+- **Langsam vorgehen:** jeden Befehl vorher erklären, nichts ohne Zustimmung ändern, Lernender tippt gern selbst (Bash-Modus).
+- **Datenschutz:** Echte E-Mail-Adresse und Passwort/Token **nie** in Chat oder Protokolldateien. Der GitHub-Benutzername `martinho22` ist öffentlich wie eine Visitenkarte und darf drinstehen (Frage 18, Baustein B entfällt).
 
 ## Bisher erledigt / gelernt
 
-- Lern-Setup gebaut: `ML/gitLEARN/Chat.md` (volles Protokoll) + diese Kompaktdatei; Regel in `AGENTS.md`.
-- Verstanden: `/clear` löscht Claudes Gesprächsgedächtnis; `AGENTS.md` wird bei jedem Start geladen und dient als „Merkzettel“.
-- Screenshots an Claude im Terminal: `Cmd+Ctrl+Shift+4` → im Claude-Eingabefeld `Ctrl+V`; alternativ Datei per Drag & Drop (im VS-Code-Terminal mit `Shift`) oder Pfad nennen. Screenshots für das Protokoll werden in `ML/gitLEARN/images/` abgelegt.
-- Git Graph in VS Code gelesen (Frage 4): Punkte = Commits, Linien = Branches, Merge-Commits, Pull Requests, `main` vs. `origin/main`, Statusleiste (`main*`, `0↓ 1↑`).
-- Explorer-Farben (Frage 5): U = untracked (neu), A = added, M = modified, grau = ignoriert; Zahl hinter Dateiname = Anzahl Probleme (nicht Git). Weg Working Directory → `git add` → Staging → `git commit` → `git push`; Befehlstabelle in `Chat.md` Frage 5. Noch nicht praktisch geübt.
-- Jedes Bild des Lernenden kommt nach `images/` und wird in `Chat.md` eingebunden (nächste Nummer: 03).
-- markdownlint verstanden (Frage 6): Warnungen = Stilregeln, keine Fehler. `Chat.md` und `~/.claude/CLAUDE.md` bereinigt; Einstellungen in `ML/gitLEARN/.markdownlint.json`; Formatregeln in `AGENTS.md`.
-- Bash-Modus (Frage 7): `! <befehl>` führt einen Befehl direkt aus; `pwd` zeigt den aktuellen Ordner.
-- `git add .` vs. `git add -A` (Frage 8): beide stagen neu/geändert/gelöscht; `.` = nur aktueller Ordner abwärts, `-A` = ganzes Repo. Im Hauptordner identisch.
-- **Laufende Übung 1 (erster Commit):** Schritte 1–3 erledigt (`status`, `add -A`, `status`). Verstanden: Datei kann gestaged **und** geändert sein (Stagen = Schnappschuss). Als Nächstes: erneut `git add -A` → sofort `git commit -m "Git-Lernprotokoll angelegt"` (Claude ändert dazwischen nichts) → `git status`/`git log --oneline -3` prüfen.
+- Sitzung 1: Lern-Setup (`Chat.md`, diese Datei, Regel in `AGENTS.md`), `/clear`, Screenshots (`Cmd+Ctrl+Shift+4`, `Ctrl+V`; Bilder nach `images/`, nächste Nummer 03), Git Graph lesen, Explorer-Farben (U/A/M), Weg Working Directory → Staging → Commit → Push, markdownlint, `git add .` vs. `-A`.
+- **Übung 1:** erster eigener Commit „Git-Lernprotokoll angelegt“ (`git add -A && git commit -m …`).
+- Bash-Modus: `!` muss das **erste Zeichen** sein, der Befehl steht in einer Zeile (Frage 15). Keine Ausgabe bedeutet bei Git meist Erfolg.
+- Frage 10: `course/for_agents/AGENT_GIT_GUIDE.md` gesichtet. Kursregeln: `origin` bleibt Eds Repo, eigener Fork als Remote **`fork`**, Push mit `git push -u fork main`. PRs nur aus einem neuen Branch ab `origin/main` mit Dateien in `community_contributions/`. Updates mit `git pull --no-rebase origin main`. Der Kurs nutzt `git checkout`.
+- Frage 12: Ein Fork existiert nur auf GitHub, nie lokal (Missverständnis geklärt). Datenschutz-Konzept: A Passwort → Schlüsselbund (`osxkeychain`), B Benutzername in Dateien → `<username>`, C E-Mail in Commits → noreply, D `ML/gitLEARN/` nur lokal oder privates Repo.
+- **Baustein C erledigt (Fragen 13–17):** GitHub-Einstellungen „Keep my email addresses private“ und „Block command line pushes…“ sind gesetzt. Die berufliche Adresse ist nicht im GitHub-Konto, die Push-Sperre schützt sie also nicht. noreply-Adresse **lokal** gesetzt (`.git/config`, „lokal schlägt global“). Die 2 ungepushten Commits per `git rebase origin/main --autostash --exec "git commit --amend --no-edit --reset-author"` umgeschrieben: `a19ba07` → `845b726`, `72dbd94` → `2d39387`. Verstanden: Ein Commit wird nie geändert, nur ersetzt (neuer Hash). `git reflog` ist das Sicherheitsnetz. Frage 19: Auch die **globale** `~/.gitconfig` hat jetzt die noreply-Adresse (vom Lernenden selbst gesetzt).
 
 ## Bekannte Begriffe
 
-`/clear`, `/compact`, Kontext, `AGENTS.md`, Commit, Branch, Merge, Pull Request, `origin`, `origin/main`, Push/Pull, Fork (nur grob), Untracked/Modified, Working Directory, Staging Area, `.gitignore`, `git status/add/diff/restore/commit/log/fetch/pull/push`
+`/clear`, Kontext, `AGENTS.md`, Commit, Hash, Branch, Merge, Pull Request, Fork, Remote, `origin`, `origin/main`, `origin/main..main`, Working Directory, Staging Area, `.gitignore`, `git status/add/diff/restore/commit/log/fetch/pull/push/grep/reflog`, `git config` (global/lokal, `--show-origin`), `git rebase`, `--exec`, `--amend`, `--reset-author`, `--autostash`, `detached HEAD`, Credential Helper, Token, noreply-Adresse
 
 ## Repo-Situation
 
-- `origin` = `github.com/ed-donner/accountable` (Ed Donners Repo, **kein eigener Fork**, also kein Push möglich).
-- Lokales `main` ist 1 Commit vor `origin/main` („Day 2 setup by ML“, nicht gepusht).
+- `origin` = `github.com/ed-donner/accountable` (Eds Repo, kein Push möglich). Noch **kein Fork** und kein Remote `fork`.
+- Lokales `main` ist 2 Commits vor `origin/main` (`845b726` „Day 2 setup by ML“, `2d39387` „Git-Lernprotokoll angelegt“), beide mit noreply-Adresse, nicht gepusht.
+- `Chat.md` und `Chat-compact.md` sind geändert und **noch nicht committet**.
 
 ## Offene Punkte
 
-- `ML/gitLEARN/*` und die Änderung an `AGENTS.md` sind **noch nicht committet**. Das ist als erster eigener Commit geplant.
-- Später beachten: `AGENTS.md`-Änderung nicht in einen Pull Request ans Kurs-Repo (Ed Donner) mitschicken.
-- Klären: eigenen Fork anlegen, um Arbeit auf GitHub zu sichern?
+- Frage 20: D entschieden → **Option 1**: `ML/gitLEARN/` bleibt im öffentlichen Fork. Merksatz: „Was gepusht ist, ist veröffentlicht.“
+- Später als Übung 3 möglich: Option 3 (eigenes privates Repo mit `git init`, Ablauf in `Chat.md` Frage 20).
+- `AGENTS.md`-Änderung nicht in einen PR ans Kurs-Repo mitschicken.
 
 ## Nächste Schritte
 
-1. Thema Ed Donners Repo / Fork (vom Lernenden angekündigt)
+1. **Als Nächstes:** Lernender committet selbst (`!git add -A && git commit -m "Lernprotokoll: Sitzung 2 …"`) → mit `git log` prüfen (noreply-Adresse?) → Fork im Browser (Anleitung Frage 11) → `git remote add fork https://github.com/martinho22/accountable.git` → `git remote -v` → `git push -u fork main`. Nächste Frage: 21.
 2. Git vs. GitHub (Unterschied)
-3. Erster eigener Commit in VS Code (gitLEARN-Dateien + `AGENTS.md`)
-4. Fork und Remotes (eigenes GitHub-Repo)
-5. Push / Pull, eigene Branches
+3. Commit auch einmal über die VS-Code-Oberfläche machen (+ und ✓)
+4. Push / Pull, eigene Branches

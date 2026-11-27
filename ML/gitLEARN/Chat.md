@@ -331,12 +331,389 @@ Changes not staged for commit:
 - In VS Code erscheinen solche Dateien sowohl unter „Staged Changes“ als auch unter „Changes“.
 - Lösung: erneut `git add -A`, direkt danach committen.
 
+### Übung 1: Erster Commit – Schritt 4 `git commit`
+
+> `! git add -A && git commit -m "Git-Lernprotokoll angelegt"`
+
+```text
+[main 72dbd94] Git-Lernprotokoll angelegt
+ 6 files changed, 401 insertions(+)
+ create mode 100644 ML/gitLEARN/.markdownlint.json
+ create mode 100644 ML/gitLEARN/Chat-compact.md
+ create mode 100644 ML/gitLEARN/Chat.md
+ create mode 100644 ML/gitLEARN/images/01-git-graph.png
+ create mode 100644 ML/gitLEARN/images/02-explorer-farben.png
+```
+
+#### Antwort
+
+**Erster eigener Commit geschafft!** 🎉
+
+| Ausgabe | Bedeutung |
+| --- | --- |
+| `[main 72dbd94]` | Commit auf Branch `main`, Kennung (Hash, Kurzform) `72dbd94`. |
+| `6 files changed` | 6 Dateien betroffen: `AGENTS.md` (geändert) + 5 neue. |
+| `401 insertions(+)` | 401 Zeilen hinzugefügt (gelöschte Zeilen wären `deletions(-)`). |
+| `create mode 100644` | Neue Datei; `100644` = normale, nicht ausführbare Datei. |
+
+`&&` verknüpft zwei Befehle: Der zweite läuft **nur, wenn der erste erfolgreich war**.
+
+Hinweis: Dieses Protokoll ist immer einen Eintrag weiter als der letzte Commit. Die Einträge kommen jeweils in den nächsten Commit.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| Hash | Eindeutige Kennung eines Commits (lang 40 Zeichen, meist als 7-Zeichen-Kurzform gezeigt). |
+| `-m` | „message“: Commit-Nachricht direkt im Befehl angeben. |
+| `&&` | Shell: zweiten Befehl nur bei Erfolg des ersten ausführen. |
+
+### Frage 9
+
+> Machen wir sofort, vorher leeren wir den context dieses Chats, damit wir frisch beginnen können. Alles Wichtige hast Du ja sowieso in Chat-Compact.md gesichert, richtig?
+
+#### Antwort
+
+Ja. `Chat-compact.md` enthält den Lernstand, die Repo-Situation und die nächsten Schritte, und `AGENTS.md` weist Claude an, diese Datei zu lesen. Nach `/clear` am besten mit einem Satz wie „Weiter mit Git-Lernen: Fork-Thema“ starten.
+
+---
+
+## Sitzung 2
+
+(Start nach `/clear`: Thema Ed Donners Repo / Fork)
+
+### Frage 10
+
+> Ich habe gerade gesehen, dass es in diesem Repo im Ordner course, im Unterordner for_agents Anleitungen gibt, eine davon explizit für Git. Kannst Du diese mal sichten und mir insbesondere für den Git_Guide eine kleine Zusammenfassung geben, worum es da geht. Und ja - ich habe einen Github Account
+
+#### Antwort
+
+`course/for_agents/` enthält 4 Anleitungen für den Coding-Agent: `AGENT_COURSE_GUIDE.md` (Kursüberblick, Branches von Ed), `AGENT_GIT_GUIDE.md` (Git), `AGENT_GUIDE_WEEK1.md` und `AGENT_GUIDE_WEEK2.md` (Tagesinhalte).
+
+Kern von `AGENT_GIT_GUIDE.md`:
+
+| Thema | Inhalt |
+| --- | --- |
+| Branches | Eigenes `main` = eigener Build; pro Änderung ein Branch (z. B. `mvp`), später in `main` mergen. Kurs nutzt `git checkout`, nicht `git switch`. |
+| Agent hat committet | `git log --oneline` zeigt die Commits; `git reset --soft <hash>` fasst ungepushte Commits zusammen. |
+| Fork + Remotes | `origin` bleibt Eds Repo; eigener Fork als Remote `fork`: `git remote add fork https://github.com/<username>/accountable.git`; Push mit `git push -u fork main`. Anmeldung über Browser oder Token, nicht Passwort. |
+| PR teilen | Neuer Branch ab `origin/main`, nur Dateien in `community_contributions/<ordner>/`; max. 5 Dateien, keine gelöschten Zeilen. So landet z. B. `AGENTS.md` nicht im PR. |
+| CI | Branches auf den Fork pushen, damit GitHub Actions läuft. |
+| Eds Updates | Eigene Änderungen sichern (`git stash` oder Commit), dann `git pull --no-rebase origin main`; bei Konflikten `git checkout --ours <datei>`. |
+
+Wichtig: Ein Fork ist öffentlich. Mit `main` werden auch `ML/gitLEARN/` und `AGENTS.md` sichtbar.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| Fork | Eigene Kopie eines fremden GitHub-Repos im eigenen Konto. |
+| Remote `fork` | Zweite Adresse (neben `origin`), zu der man pushen darf. |
+| `git checkout` | Branch wechseln (im Kurs statt `git switch`). |
+| `git stash` | Änderungen vorübergehend beiseitelegen; `git stash pop` holt sie zurück. |
+| `git reset --soft` | Commits zurücknehmen, Änderungen aber behalten. |
+| `community_contributions/` | Ordner in Eds Repo, in den Studenten per PR ihre Arbeit teilen. |
+
+### Frage 11
+
+> Mein Github Benutzername ist martinho22
+
+#### Antwort
+
+Die Anleitung für Tag 3 (`course/instructions/week1day3.md`, Abschnitt „Fork the repo“) beschreibt dieselben Schritte wie der Git-Guide. `git remote -v` zeigt bisher nur `origin` (Eds Repo).
+
+Übung 2, Schritt 1: Fork im Browser anlegen. Auf https://github.com/ed-donner/accountable auf **Fork** klicken, Owner `martinho22`, Name `accountable`, Häkchen bei „Copy the main branch only“ gesetzt lassen, dann **Create fork**. Ergebnis: `https://github.com/martinho22/accountable`. Lokal ändert sich dabei nichts.
+
+Schritt 2 (danach): `git remote add fork https://github.com/martinho22/accountable.git` legt nur einen Adressbucheintrag an und lädt nichts hoch.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `git remote -v` | Zeigt alle Remotes mit ihren Adressen (fetch = holen, push = hochladen). |
+| `git remote add <name> <url>` | Trägt ein neues Remote unter einem Namen ein. |
+| Owner | Konto, dem ein GitHub-Repo gehört. |
+
+### Frage 12
+
+> So, jetzt stören mich 2 Dinge: 1. Mein GitHub Benutzername und vor allem mein Passwort soll niemals öffentlich werden und gehört nicht in die zu Veröffentliche Datei. Kannst Du mir ein Konzept vorschlagen, wie wir das verhindern? 2. Mir geht das jetzt alles etwas schnell. Ich will ja schließlich den Umgang mit Git und GitHub lernen. OK - Du hast einen Fork angelegt. Ich nehme an der ist noch lokal, richtig? Welche git-Befehle hast Du verwendet?
+
+#### Antwort
+
+Richtigstellung: Es wurde noch **kein Fork** angelegt. Bisher liefen nur lesende Befehle: `grep` (Textsuche in der Tag-3-Anleitung) und `git remote -v`. Ein Fork existiert nie lokal, er entsteht nur auf GitHub per Klick auf „Fork“.
+
+```text
+1. Fork anlegen          → auf GitHub, im Browser
+2. git remote add fork   → lokal: Adresse eintragen
+3. git push fork main    → lokal → GitHub: Commits hochladen
+```
+
+Konzept zum Schutz persönlicher Daten:
+
+| Baustein | Inhalt |
+| --- | --- |
+| A Passwort | GitHub nimmt beim Push kein Passwort an; Anmeldung per Browser, Token liegt im macOS-Schlüsselbund (`credential.helper: osxkeychain`), nie im Repo. Nie in Chat oder Dateien eingeben. |
+| B Benutzername | Ist in der Fork-URL ohnehin öffentlich; in Protokolldateien durch `<username>` ersetzen. Die echte Remote-URL steht nur in `.git/config` (wird nie gepusht). |
+| C E-Mail | Jeder Commit enthält Autor-E-Mail; die eigenen 2 Commits enthalten die private Adresse. Lösung: GitHub-noreply-Adresse (Settings → Emails), „Block command line pushes that expose my email“, `git config user.email` setzen, Autor der 2 ungepushten Commits korrigieren. |
+| D `ML/gitLEARN/` | Fork eines öffentlichen Repos ist öffentlich. Option 1: nur lokal (aus Git nehmen, ignorieren). Option 2: eigenes privates Repo für Lernnotizen. |
+
+Reihenfolge: C auf GitHub → B → D entscheiden → erst dann Fork und Push.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| Credential Helper | Programm, das Git-Anmeldedaten speichert; auf dem Mac `osxkeychain` (Schlüsselbund). |
+| Token | Ersatzschlüssel statt Passwort für Git-Zugriff auf GitHub. |
+| `user.name` / `user.email` | Autor-Angaben, die in jeden Commit geschrieben werden. |
+| noreply-E-Mail | Ersatzadresse von GitHub (`…@users.noreply.github.com`), die die echte Adresse verbirgt. |
+| `.git/config` | Lokale Repo-Einstellungen (z. B. Remotes); wird nie gepusht. |
+
+### Frage 13
+
+> Ich bin einverstanden; lass uns mit Baustein C loslegen. Was ist also zu tun?
+
+#### Antwort
+
+Baustein C hat vier Teilschritte:
+
+```text
+C1  GitHub: E-Mail-Adresse privat schalten
+C2  GitHub: Schutz gegen versehentliches Pushen
+C3  Lokal:  noreply-Adresse in Git eintragen
+C4  Lokal:  die 2 alten Commits korrigieren
+```
+
+C1 (Browser): Profilbild → Settings → Emails. Prüfen, welche Adressen eingetragen sind. Häkchen „Keep my email addresses private“ setzen und die angezeigte noreply-Adresse (`12345678+<username>@users.noreply.github.com`) notieren.
+
+C2 (Browser): Häkchen „Block command line pushes that expose my email“ setzen. GitHub lehnt dann Pushes mit der echten Adresse ab. Das wirkt aber nur für Adressen, die im GitHub-Konto eingetragen sind.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| Settings → Emails | GitHub-Seite für die E-Mail-Adressen des Kontos und die Privatsphäre-Einstellungen. |
+| „Block command line pushes that expose my email“ | GitHub lehnt Pushes ab, deren Commits eine private Adresse enthalten. |
+
+### Frage 14
+
+> 1. nein, das ist meine private Email Adresse
+> 2. meine neue noreply-Adresse ist: `<noreply-adresse>`
+
+(Echte Adresse bewusst nicht protokolliert.)
+
+#### Antwort
+
+C1 und C2 sind erledigt. Die berufliche Adresse ist nicht im GitHub-Konto eingetragen, deshalb schützt die Push-Sperre (C2) sie **nicht**. C3 und C4 sind darum wichtig.
+
+`git config --show-origin user.email` zeigte: Name und E-Mail kommen aus `~/.gitconfig` (global).
+
+| Ebene | Datei | Gilt für | Befehl |
+| --- | --- | --- | --- |
+| global | `~/.gitconfig` | alle Repos | `git config --global …` |
+| lokal | `.git/config` | nur dieses Repo | `git config …` |
+
+Regel: Lokal schlägt global. Empfehlung für C3: die noreply-Adresse nur lokal für dieses Repo setzen. Der Lernende tippt dazu selbst:
+
+```text
+! git config user.email "<noreply-adresse>"
+! git config --show-origin user.email
+```
+
+Keine Ausgabe beim ersten Befehl bedeutet Erfolg.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `--global` | Einstellung für alle Repos des Benutzers (`~/.gitconfig`). |
+| lokale Konfiguration | Einstellung nur für ein Repo (`.git/config`), überschreibt global. |
+| `--show-origin` | Zeigt, aus welcher Datei eine Einstellung stammt. |
+
+### Frage 15
+
+> (Eingabe mit Leerzeichen vor `!` und auf zwei Zeilen umgebrochen:) `! git config user.email "<noreply-adresse>"`
+
+#### Antwort
+
+Der Befehl lief **nicht**. Die Kontrolle `git config --show-origin user.email` zeigte weiter die globale Adresse aus `~/.gitconfig`. Gründe:
+
+- Der Bash-Modus startet nur, wenn `!` das erste Zeichen der Eingabe ist. Mit einem Leerzeichen davor geht die Zeile als normale Nachricht an Claude.
+- Ein Befehl muss in einer Zeile stehen.
+
+Neuer Versuch: `!git config user.email "<noreply-adresse>"` ganz links und in einer Zeile.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| Bash-Modus erkennen | Die Eingabezeile wechselt sichtbar (Präfix `!`, andere Farbe), wenn sie als Befehl ausgeführt wird. |
+
+### Frage 16
+
+> (Bash-Modus) `git config user.email "<noreply-adresse>"`, danach `git config --show-origin user.email` → `file:.git/config	<noreply-adresse>`
+
+#### Antwort
+
+C3 ist erledigt: Die noreply-Adresse gilt jetzt lokal für dieses Repo. Neue Commits bekommen sie automatisch.
+
+Prüfung vor C4 (nur lesend):
+
+- `git log origin/main..main`: 2 Commits sind nur lokal (`a19ba07`, `72dbd94`), beide noch mit der beruflichen Adresse.
+- `git grep … main`: Adresse und Benutzername stehen in keiner committeten Datei.
+- `git status --short`: `Chat.md` und `Chat-compact.md` sind geändert und enthalten den Benutzernamen. Erst Baustein B, dann committen.
+
+C4: Ein Commit lässt sich nicht ändern, Git ersetzt ihn durch einen neuen mit neuem Hash. Das ist nur bei ungepushten Commits unproblematisch.
+
+```text
+git rebase origin/main --autostash --exec "git commit --amend --no-edit --reset-author"
+```
+
+```text
+vorher:   369f344 ── a19ba07 ── 72dbd94   (alte E-Mail)
+nachher:  369f344 ── xxxxxxx ── yyyyyyy   (noreply-E-Mail)
+```
+
+Sicherheitsnetz: Über `git reflog` lassen sich die alten Commits wiederfinden.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `origin/main..main` | Commits, die in `main`, aber nicht in `origin/main` sind (also ungepusht). |
+| `git grep` | Sucht Text in Dateien eines Commits oder Branches. |
+| `git rebase` | Spielt Commits nacheinander auf einer neuen Basis neu auf. |
+| `--exec` | Führt beim Rebase nach jedem Commit einen Befehl aus. |
+| `git commit --amend` | Ersetzt den letzten Commit durch einen nachgebesserten. |
+| `--reset-author` | Setzt den Autor auf die aktuelle Konfiguration. |
+| `--autostash` | Legt uncommittete Änderungen vor dem Rebase beiseite und holt sie danach zurück. |
+| `git reflog` | Tagebuch aller Stände von `HEAD`, damit lassen sich „verlorene“ Commits wiederfinden. |
+
+### Frage 17
+
+> Vorher noch eine Frage: Ich habe mir im Home-Ordner die .gitconfig Datei angesehen und in dieser steht neben meinem Namen die echte Email-Adresse. Macht es Sinn, diese mit der noreply Adresse zu ersetzen für künftige Projekte?
+> Zu Deiner Frage ist die Antwort b)
+
+#### Antwort
+
+Globale `.gitconfig`: Ja, die noreply-Adresse sollte auch global eingetragen werden, wenn künftige Projekte meist auf dem eigenen GitHub-Konto landen. Firmen-Repos bekommen dann **lokal** die berufliche Adresse. Prinzip „sicherer Standard“: Wird etwas vergessen, landet höchstens die noreply-Adresse irgendwo. Befehl (noch nicht ausgeführt, Zustimmung steht aus):
+
+```text
+git config --global user.email "<noreply-adresse>"
+```
+
+C4 (von Claude ausgeführt):
+
+```text
+git rebase origin/main --autostash --exec "git commit --amend --no-edit --reset-author"
+```
+
+Ergebnis:
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `git log` | Beide Commits haben die noreply-Adresse: `a19ba07` → `845b726`, `72dbd94` → `2d39387`. |
+| `git status` | Uncommittete Änderungen sind zurück (`Applied autostash`). |
+| `git reflog` | Die alten Hashes sind noch sichtbar, das ist das Sicherheitsnetz. |
+
+`detached HEAD` während eines Rebase ist normal: Git baut Commit für Commit neu auf und setzt am Ende `main` wieder auf den neuen Stand („Successfully rebased and updated refs/heads/main“).
+
+**Baustein C ist erledigt.**
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| sicherer Standard | Voreinstellung so wählen, dass ein Vergessen nicht schadet. |
+| `detached HEAD` | Git steht auf einem Commit statt auf einem Branch, z. B. kurz während eines Rebase. |
+| Autostash | Automatisch beiseitegelegte Änderungen (hier `0b2fc5d`), die nach dem Rebase wieder eingespielt werden. |
+
+### Frage 18
+
+> zu 1.: Gib mir bitte dazu den Bash-Befehl, damit ich ihn selbst abschicken kann
+> zu 2.: Du hast mich überzeugt, dass das nicht so viel Sinn macht, weil der Username in Git so etwas wie eine Visitenkarte ist, die sowieso öfftenlich ist, richtig?
+
+#### Antwort
+
+Befehl für die globale Adresse (selbst im Bash-Modus abschicken):
+
+```text
+!git config --global user.email "<noreply-adresse>"
+!git config --global --show-origin user.email
+```
+
+Bei der Kontrolle ist `--global` wichtig, sonst zeigt Git in diesem Repo die lokale Einstellung.
+
+Zu 2: Richtig. Der Benutzername ist öffentlich: in der Fork-URL, in der noreply-Adresse jedes Commits, im Profil und in PRs. Ihn in Notizen zu verstecken, schützt nichts. **Baustein B entfällt.**
+
+| Was wirklich geschützt werden muss | Schutz |
+| --- | --- |
+| Passwort / Token | Nur im macOS-Schlüsselbund, nie in Chat oder Dateien |
+| Echte E-Mail-Adresse | noreply-Adresse in Commits (Baustein C) |
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `git config --global --show-origin` | Zeigt gezielt die globale Einstellung und ihre Datei, auch wenn lokal etwas anderes gilt. |
+
+### Frage 19
+
+> (Bash-Modus) `git config --global user.email "<noreply-adresse>"` (keine Ausgabe), danach `git config --global --show-origin user.email` → `file:/Users/ml/.gitconfig	<noreply-adresse>`
+
+#### Antwort
+
+Die globale Adresse ist umgestellt. Global und lokal steht jetzt die noreply-Adresse. Neue Repos verwenden sie automatisch, die lokale Einstellung in diesem Repo ist damit doppelt, aber harmlos.
+
+| Ebene | Datei | E-Mail |
+| --- | --- | --- |
+| global | `~/.gitconfig` | noreply |
+| lokal | `.git/config` | noreply |
+
+### Frage 20
+
+> Option 1, gib mir den Commit-Befehl zum Selbsttippen, ABER, da Option 3 den größten Lern-Effekt hätte, sag mir kurz wie ich dafür vorgehen würde.
+
+#### Antwort
+
+Entscheidung Baustein D: **Option 1**. `ML/gitLEARN/` bleibt im (öffentlichen) Fork.
+
+Commit-Befehl zum Selbsttippen:
+
+```text
+!git add -A && git commit -m "Lernprotokoll: Sitzung 2 (Git-Guide, Datenschutz, noreply-Adresse)"
+```
+
+So würde Option 3 (eigenes privates Repo) funktionieren:
+
+```text
+1. GitHub (Browser)  →  „New repository“, z. B. git-lernen, Private, ohne README
+2. Mac (Terminal)    →  neuen Ordner AUSSERHALB von accountable anlegen, git init
+3. Dateien           →  Inhalt von ML/gitLEARN/ hineinkopieren, git add -A, git commit
+4. Verbinden         →  git remote add origin https://github.com/martinho22/git-lernen.git
+5. Hochladen         →  git push -u origin main
+6. Aufräumen         →  in accountable: git rm -r --cached ML/gitLEARN, .gitignore, AGENTS.md anpassen
+```
+
+Wichtig: Was einmal gepusht ist, bleibt in der Historie des Forks, auch nach einem späteren Umzug. Merksatz: **Was gepusht ist, ist veröffentlicht.**
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| `git init` | Macht einen Ordner zu einem neuen, leeren Git-Repo. |
+| privates Repo | Nur für den Besitzer und eingeladene Personen sichtbar. |
+| `git rm --cached` | Entfernt eine Datei aus Git, lässt sie aber auf der Festplatte. |
+| Historie | Alle Commits eines Repos; gepushte Inhalte bleiben dort sichtbar. |
+
 ---
 
 ## Lernfortschritt / nächste Themen
 
 - [ ] Was ist Git, was ist GitHub? (Unterschied)
-- [ ] Repository, Working Directory, Staging Area, Commit
+- [x] Repository, Working Directory, Staging Area, Commit
 - [ ] Die Source-Control-Ansicht in VS Code
-- [ ] Erster eigener Commit (diese Datei + `AGENTS.md`)
+- [x] Erster eigener Commit (diese Datei + `AGENTS.md`)
+- [x] Git-Guide des Kurses gesichtet (`course/for_agents/AGENT_GIT_GUIDE.md`)
+- [ ] Fork anlegen, Remote `fork` hinzufügen, erster Push
 - [ ] Push / Pull, Remote, Branches
