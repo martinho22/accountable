@@ -1083,11 +1083,107 @@ Zur Kontrolle danach im Terminal `git status -sb` und `git log --oneline -2`.
 
 ---
 
+### Frage 38
+
+> Ich bin fertig und es hat alles gut geklappt. Ein Screenshot mach wenig Sinn, denn bei Changes gibt es ja nach dem erfolgreichen Commit nichts mehr zu sehen. Dennoch habe ich noch eine andere Frage: Hier in Deiner Eingabezeile steht in blau: [kleines Symbol] In Chat-compact.md. Hier als Screenshot: Was bedeutet das genau?
+
+![Claude-Code-Eingabezeile mit „In Chat-compact.md“, Context-Anzeige und auto mode](images/04-ide-kontext-anzeige.png)
+
+#### Antwort
+
+Commit und Push über VS Code geprüft: `git status -sb` zeigt `## main...fork/main` ohne `[ahead]`, oberster Commit `3035d8b`. **Übung: Source Control erfolgreich.**
+
+„In Chat-compact.md“ ist die **IDE-Verbindung** zwischen Claude Code und VS Code: Claude sieht, welche Datei gerade im Editor offen ist, und bekommt das mit der nächsten Nachricht als Hinweis mit. Markiert man Text, steht dort z. B. „5 lines selected“, und Claude bekommt die markierten Zeilen. Praktisch für Fragen wie „Was bedeutet diese Zeile?“, ohne Pfad tippen zu müssen. Es ist nur ein Hinweis, Claude ändert dadurch nichts.
+
+Weitere Anzeigen im Screenshot: **Context 8 %** = wie voll Claudes Arbeitsgedächtnis in dieser Sitzung ist. **auto mode on** = Claude führt Aktionen aus, ohne jedes Mal zu fragen; `Shift+Tab` wechselt den Modus.
+
+#### Neue Begriffe
+
+- IDE-Integration: Claude Code ist mit VS Code verbunden und sieht geöffnete Datei bzw. Markierung.
+- Context-Anzeige: Füllstand des Gesprächsgedächtnisses von Claude.
+- auto mode: Berechtigungsmodus mit weniger Rückfragen (`Shift+Tab` zum Wechseln).
+
+---
+
+### Frage 39
+
+> Ja - los geht's (Thema: eigene Branches)
+
+#### Antwort
+
+Ein **Branch** ist nur ein **beweglicher Zettel mit Namen**, der auf einen Commit zeigt. Wer auf einem Branch committet, schiebt diesen Zettel einen Commit weiter. `HEAD` = „hier bin ich gerade“ (zeigt auf den aktiven Branch). Zweck: an etwas Neuem arbeiten, ohne `main` zu stören; erst wenn es fertig ist, wird es zusammengeführt (Merge).
+
+```text
+main:        A---B---C
+                      \
+uebung:                D---E      ← neue Arbeit, main bleibt unberührt
+```
+
+Schritt 1: vorhandene Branches ansehen mit `git branch` (nur lokale) und `git branch -a` (alle, auch Remote-Branches). Bei Ed gibt es viele Branches wie `origin/week1day3-end`: Das sind Musterlösungen für jeden Kurstag, Zettel auf Eds Commits.
+
+Vorher: Protokolländerungen committen, damit beim Branch-Wechsel nichts „mitreist“ (uncommittete Änderungen hängen an keinem Branch, sie bleiben im Working Directory liegen).
+
+#### Neue Begriffe
+
+- Branch: beweglicher Name, der auf einen Commit zeigt.
+- `HEAD`: Zeiger auf den aktuell ausgecheckten Branch/Commit.
+- `git branch` / `git branch -a`: lokale bzw. alle Branches auflisten; `*` markiert den aktiven.
+- Remote-Branch (`remotes/origin/…`): lokale Kopie des Stands eines Branches auf dem Remote.
+
+---
+
+### Frage 40
+
+> Eine Frage vorab: Zeigt git branch -a nur etwas an oder wird da schon ein Branch angelegt?
+
+#### Antwort
+
+Nur anzeigen. `git branch` **ohne Namen** listet auf; `git branch <name>` **mit Namen** legt einen Branch an (ohne hinzuwechseln). `-a` = „all“ (auch Remote-Branches). Ein und derselbe Befehl, das Verhalten hängt am Argument.
+
+| Befehl | Wirkung |
+| --- | --- |
+| `git branch` / `git branch -a` | nur anzeigen |
+| `git branch uebung` | anlegen, man bleibt aber auf dem alten Branch |
+| `git checkout -b uebung` | anlegen **und** hinwechseln |
+| `git checkout main` | zu einem vorhandenen Branch wechseln |
+| `git branch -d uebung` | löschen (nur wenn schon gemergt) |
+
+Faustregel: Befehle, die nur lesen (`status`, `log`, `diff`, `show`, `blame`, `branch` ohne Namen), sind immer gefahrlos.
+
+#### Neue Begriffe
+
+- `git branch <name>`: Branch anlegen ohne Wechsel.
+- `git checkout -b <name>`: Branch anlegen und wechseln.
+- `git branch -d <name>`: gemergten Branch löschen.
+
+---
+
+### Frage 41
+
+> Ich habe das diesmal in einem anderen Terminal gemacht:
+
+![git branch und git branch -a im VS-Code-Terminal](images/05-git-branch-a.png)
+
+#### Antwort
+
+Das „andere Terminal“ ist das in VS Code eingebaute Terminal (zsh). Gleiches Repo, gleiche Befehle, gleiches Ergebnis wie mit `!` bei Claude. Die Punkte am Zeilenanfang kommen von VS Code (blau = Befehl erfolgreich, hohl = wartet auf Eingabe).
+
+Farben: **grün** = lokaler Branch (`* main`, aktiv), **rot** = Remote-Branches (Kopien vom letzten `fetch`, darauf arbeitet man nicht direkt). `remotes/origin/HEAD -> origin/main` heißt: Der Standard-Branch auf Eds GitHub ist `main`.
+
+Der Commit war noch nicht gemacht (`git status -sb` zeigt noch ` M` und `??`), also als Nächstes committen.
+
+#### Neue Begriffe
+
+- Integriertes Terminal (VS Code): Terminal im Editor, Menü Terminal → New Terminal.
+- `remotes/<remote>/HEAD -> …`: Standard-Branch des Remote-Repos.
+
+---
+
 ## Lernfortschritt / nächste Themen
 
 - [x] Was ist Git, was ist GitHub? (Unterschied)
 - [x] Repository, Working Directory, Staging Area, Commit
-- [ ] Die Source-Control-Ansicht in VS Code (Sitzung 3, läuft)
+- [x] Die Source-Control-Ansicht in VS Code (Commit + Sync Changes)
 - [x] Erster eigener Commit (diese Datei + `AGENTS.md`)
 - [x] Git-Guide des Kurses gesichtet (`course/for_agents/AGENT_GIT_GUIDE.md`)
 - [x] Datenschutz: noreply-Adresse, Commits umschreiben (`rebase --exec`, `--amend`)
