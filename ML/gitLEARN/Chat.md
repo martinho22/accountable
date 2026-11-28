@@ -850,6 +850,80 @@ Kontrolle (nur lesend): Alle 5 eigenen Commits im Fork haben die noreply-Adresse
 | `alt..neu main -> main` | Push-Ausgabe: Remote-Branch wurde von `alt` auf `neu` vorgerückt. |
 | `git status -sb` | Kurzstatus mit Branch und Tracking-Info (`[ahead n]`, `[behind n]`). |
 
+### Frage 27
+
+> (nach `git commit` → `33eaea0` und `git status -sb` → `## main...fork/main [ahead 1]`) -sb stand für was?
+
+#### Antwort
+
+`-sb` sind zwei zusammengeschriebene Kurzoptionen:
+
+| Kurz | Lang | Bedeutung |
+| --- | --- | --- |
+| `-s` | `--short` | Kurze Ausgabe, eine Zeile pro Datei (`M`, `??` …) |
+| `-b` | `--branch` | Kopfzeile mit Branch und Tracking-Info (`[ahead 1]`) |
+
+Einbuchstabige Optionen (ein Strich) lassen sich zusammenfassen: `-s -b` = `-sb`. Lange Optionen (zwei Striche) nicht. Weitere Beispiele: `git remote -v` = `--verbose`, `git add -A` = `--all`.
+
+`[ahead 1]` = lokales `main` hat 1 Commit, den `fork/main` noch nicht hat.
+
+#### Neue Begriffe
+
+| Begriff | Bedeutung |
+| --- | --- |
+| Kurzoption / Langoption | `-s` vs. `--short`; Kurzoptionen lassen sich bündeln. |
+| `[ahead n]` / `[behind n]` | Lokal n Commits vor bzw. hinter dem verknüpften Remote-Branch. |
+
+### Frage 28
+
+> (nach `git push` → `5fc2a2a..33eaea0  main -> main`) Ich mache Feierabend für heute, morgen geht's weiter. Merk Dir Deine Ideen für die nächste Session. Bring die Chat-compact.md auf den neuesten Stand, aber das hast Du vermutlich sowieso schon gemacht. Wenn ich meinen Computer nun ausschalte und morgen VSCode wieder aufrufe - was sage ich Dir, damit wir unsere Git-Lernsession wieder neu und Clear aufnehmen können?
+
+#### Antwort
+
+Der kurze `git push` hat funktioniert, weil `-u` gesetzt ist. Die Ideen für Sitzung 3 stehen in `Chat-compact.md` unter „Nächste Schritte“.
+
+Morgen: VS Code öffnen, Claude Code neu starten. Eine neue Sitzung ist automatisch „frisch“, `/clear` ist nicht nötig. Dann sagen: „Ich möchte meine Git-Lernsession fortsetzen“. `AGENTS.md` sorgt dafür, dass Claude `Chat-compact.md` liest.
+
+Ausschalten ist unproblematisch: Alles ist als Datei gespeichert, die Commits liegen zusätzlich auf GitHub. Uncommittete Änderungen bleiben auf der Festplatte erhalten.
+
+---
+
+## Sitzung 3
+
+Start mit „Ich möchte meine Git-Lernsession fortsetzen“. Claude erklärt `git status -sb` (`## main...fork/main` = synchron, ` M` = geändert, `??` = untracked) und fragt, ob die neuen deutschen Übersetzungen (`ML/README.de.md`, `ML/for_agents/`, `ML/instructions/`) mit veröffentlicht werden sollen. Entscheidung: Variante A, alles committen.
+
+### Frage 29
+
+> (Bash-Modus) `git add -A && git commit -m "Lernprotokoll: Fragen 24-26 (Pull, Merge, erster Push)"` → `[main 61af78e] … 15 files changed, 4037 insertions(+), 10 deletions(-)`
+
+#### Antwort
+
+Der Commit hat geklappt: 15 Dateien, davon 13 neu (`create mode 100644` = neue normale Datei). `&&` führt den zweiten Befehl nur aus, wenn der erste erfolgreich war.
+
+Problem: Die Commit-Nachricht wurde vom letzten Commit (`33eaea0`) übernommen und beschreibt den Inhalt falsch. Dieser Commit enthält Frage 27/28 und die Übersetzungen. Da noch **nicht gepusht** wurde, lässt sich das gefahrlos korrigieren mit `git commit --amend -m "…"`. Danach `git push`.
+
+Merksatz: Korrigieren mit `--amend` nur **vor** dem Push. Nach dem Push wäre es ein Umschreiben veröffentlichter Geschichte.
+
+#### Neue Begriffe
+
+- `&&`: verknüpft Befehle; der zweite läuft nur, wenn der erste erfolgreich war.
+- `create mode 100644`: Git meldet eine neu angelegte, normale (nicht ausführbare) Datei.
+
+---
+
+### Frage 30
+
+> (Bash-Modus) `git status -sb` → `## main...fork/main [ahead 1]`, ` M Chat-compact.md`, ` M Chat.md`
+
+#### Antwort
+
+Unverändert: 1 Commit voraus, `--amend` und Push stehen noch aus. Neu: Die Pfade erscheinen ohne `ML/gitLEARN/`, weil das Terminal jetzt in diesem Unterordner steht (Claude hatte dorthin gewechselt). `git status` zeigt Pfade **relativ zum aktuellen Ordner**. `git add -A` erfasst trotzdem das ganze Repository, egal in welchem Unterordner man steht.
+
+#### Neue Begriffe
+
+- `[ahead 1]`: lokal 1 Commit mehr als auf dem verfolgten Remote-Branch, also noch nicht gepusht.
+- Relative Pfade: Git zeigt Pfade ab dem aktuellen Arbeitsordner (`pwd`) an.
+
 ---
 
 ## Lernfortschritt / nächste Themen
