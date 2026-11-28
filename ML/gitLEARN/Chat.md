@@ -926,14 +926,172 @@ Unverändert: 1 Commit voraus, `--amend` und Push stehen noch aus. Neu: Die Pfad
 
 ---
 
+### Frage 31
+
+> `git add -A && git commit --amend -m "Lernprotokoll: Fragen 27-30 und deutsche Kursübersetzungen"` (ohne `!` als Chat-Nachricht geschickt)
+
+#### Antwort
+
+Ohne `!` am Anfang geht die Zeile als Nachricht an Claude statt ins Terminal. Claude hat den Befehl dann ausgeführt. Ergebnis: neuer Hash `f78d416` statt `61af78e`, die neue Nachricht stimmt, die Protokolländerungen sind enthalten. `--amend` hat den alten Commit **ersetzt**, nicht einen zusätzlichen angelegt (`git log --oneline -3`: direkt nach `33eaea0` folgt `f78d416`). Der Status zeigt weiter `[ahead 1]`, weil noch ein einziger Commit ungepusht ist. Nächster Schritt: `git push`.
+
+#### Neue Begriffe
+
+- `!`-Präfix: macht im Claude-Code-Eingabefeld aus der Zeile einen Terminal-Befehl (Bash-Modus).
+- `git log --oneline -n`: die letzten n Commits, je eine Zeile.
+
+---
+
+### Frage 32
+
+> (Bash-Modus) `git push` → `33eaea0..f78d416  main -> main`
+
+#### Antwort
+
+Push erfolgreich. `33eaea0..f78d416` heißt: Der Fork stand auf `33eaea0` und steht jetzt auf `f78d416`. `main -> main` = lokaler Branch `main` ging auf `main` im Fork. Weil vorher kein Push stattfand, war `--amend` unproblematisch. Die Übersetzungen sind damit öffentlich im Fork. Aufwärmübung abgeschlossen. Als Nächstes: Fork im Browser ansehen (`github.com/martinho22/accountable`).
+
+#### Neue Begriffe
+
+- `alt..neu` in der Push-Ausgabe: der Remote-Branch wurde von Hash `alt` auf Hash `neu` vorgerückt.
+
+---
+
+### Frage 33
+
+> 1. es sind 7 Commits "ahead"
+> 2. Ja der Commit steht gleich ganz oben
+> 3. Stimmt - sieht super aus.
+>
+> Hier noch der Screenshot
+
+![Fork im Browser: ML/gitLEARN/Chat.md mit Commit f78d416](images/03-fork-im-browser.png)
+
+#### Antwort
+
+Die 7 Commits „ahead“ lassen sich lokal nachprüfen: `git log --oneline origin/main..main` listet genau die Commits, die in `main` sind, aber nicht in Eds `origin/main`. Das sind `845b726` (Day 2 setup), 5 Protokoll-Commits und der Merge-Commit `5fc2a2a`. GitHub rechnet dasselbe aus, nur im Browser.
+
+Im Screenshot zu sehen: Die Kopfzeile über der Datei zeigt den **letzten Commit, der diese Datei geändert hat** (`f78d416`, „14 minutes ago“). „History“ zeigt alle Commits dieser einen Datei. Die Reiter Preview / Code / Blame: Preview = formatiert, Code = Rohtext mit Zeilennummern, Blame = pro Zeile, welcher Commit sie zuletzt geändert hat.
+
+Sicherheitscheck: Im Fork liegen auch `.claude/settings.json` und `.mcp.json` (aus `845b726`). Beide enthalten keine Geheimnisse, nur Berechtigungen und den Playwright-Server. Geheimes wie `.env` und `.claude/settings.local.json` steht in `.gitignore` und wird nie committet.
+
+#### Neue Begriffe
+
+- `git log A..B`: Commits, die in B sind, aber nicht in A („ahead“-Zählung).
+- History (GitHub): Commit-Verlauf einer einzelnen Datei.
+- Blame: zeigt pro Zeile den Commit und Autor der letzten Änderung.
+
+---
+
+### Frage 34
+
+> (Quiz: Was ist Git, was GitHub? 1. `git commit --amend`, 2. „7 commits ahead“, 3. `git push`, 4. Blame-Reiter)
+>
+> 1. git
+> 2. gitHub
+> 3. git -> um den Commit auf gitHub hochzuladen
+> 4. gitHub, aber was soll diese Darstellung? Preview und Code verstehe ich als Darstellung, aber welche Info kann ich aus der Blame-Ansicht ziehen?
+
+#### Antwort
+
+Auswertung: 1 richtig (rein lokal). 3 richtig: `git` schickt, GitHub empfängt, `push` ist die Brücke. 2 und 4 sind die kniffligen: Die **Anzeige** ist GitHub, die **Information** stammt aus Git und lässt sich lokal genauso abfragen (`git log origin/main..main`, `git blame`).
+
+Merksatz: **Git** ist das Programm auf dem Mac, das die Geschichte speichert (funktioniert auch offline). **GitHub** ist eine Webseite, die Kopien von Git-Repositories aufbewahrt und hübsch anzeigt, plus Extras, die es nur dort gibt (Forks, Pull Requests, Issues).
+
+Blame beantwortet pro Zeile: **Wer** hat sie zuletzt geändert, **wann** und in **welchem Commit** (und damit **warum**, über die Commit-Nachricht). Nützlich bei Fehlersuche („seit wann steht das so da?“) und bei fremdem Code. Beispiel aus `docs/intent.md`:
+
+```text
+d01eea8 (Edward Donner 2026-10-31 …  5) A small business keeps track …
+0950bee (Edward Donner 2026-10-29 …  7) ## Proposed outcome
+```
+
+Zeile 5 hat Ed zwei Tage nach dem Rest überarbeitet. Mit `git show d01eea8` sieht man, was genau. „Blame“ (= Schuld zuweisen) ist nur ein frecher Name, gemeint ist „Herkunft“.
+
+#### Neue Begriffe
+
+- `git blame <datei>` (`-L 1,4` = nur Zeilen 1–4): Herkunft jeder Zeile.
+- `git show <hash>`: zeigt einen einzelnen Commit mit seinen Änderungen.
+
+---
+
+### Frage 35
+
+> (Bash-Modus) `git blame -L 5,8 docs/intent.md` → Zeile 5 aus `d01eea8` (Edward Donner, 2026-10-31), Zeilen 6–8 aus `0950bee` (2026-10-29)
+
+#### Antwort
+
+Aufbau einer Blame-Zeile: `d01eea8` (Kurz-Hash des Commits) · `Edward Donner` (Autor) · `2026-10-31 10:41:37` (Datum/Uhrzeit) · `+0000` (Zeitzone, hier UTC; bei uns `+0100`) · `5` (Zeilennummer) · danach der Zeileninhalt. Auch Leerzeilen haben eine Herkunft. Nächster Schritt: `git show d01eea8` zeigt, was in diesem Commit geändert wurde.
+
+#### Neue Begriffe
+
+- Zeitzonen-Angabe `+0000` / `+0100`: Abstand zu UTC; Ed arbeitet in UTC (London), wir in MEZ.
+
+---
+
+### Frage 36
+
+> (Bash-Modus) `git show d01eea8` → 30 KB Ausgabe: Commit-Kopf (Hash, Author, Date, Nachricht „Day 3: the MVP intent, …“), danach Diffs für `.gitignore`, `README.md`, `community_contributions/README.md` usw.
+
+#### Antwort
+
+Ein Commit kann viele Dateien ändern; dieser betrifft 8 Dateien. Auf eine Datei einschränken: `git show d01eea8 -- docs/intent.md` (`--` trennt Commit und Dateipfad). Nur die Übersicht: `git show --stat d01eea8`.
+
+Aufbau eines Diffs:
+
+```text
+diff --git a/docs/intent.md b/docs/intent.md   ← welche Datei
+--- a/docs/intent.md                           ← Version vorher
++++ b/docs/intent.md                           ← Version nachher
+@@ -1,47 +1,65 @@                              ← Hunk: vorher Zeilen 1–47, nachher 1–65
+-# Intent: the Accountable prototype           ← entfernt
++# Intent: the Accountable MVP                 ← hinzugefügt
+ ## Problem                                    ← unverändert (Kontext)
+```
+
+Ergebnis der Spurensuche: Ed hat am Day 3 aus dem „prototype“ das „MVP“ gemacht. In Zeile 5 kam „or what needs doing next“ dazu (Follow-ups). Git kennt keine „geänderte Zeile“, nur „alte Zeile weg, neue Zeile her“.
+
+Datenschutz-Bezug: Im Commit-Kopf steht Eds echte E-Mail-Adresse. Genau deshalb wurde in Sitzung 2 die noreply-Adresse eingerichtet: Jeder, der das Repo klont, sieht die Autor-Adresse.
+
+#### Neue Begriffe
+
+- Diff: Unterschied zwischen zwei Versionen (`-` entfernt, `+` hinzugefügt, Leerzeichen = Kontext).
+- Hunk (`@@ -a,b +c,d @@`): zusammenhängender Änderungsblock mit Zeilenangaben vorher/nachher.
+- `git show --stat`: nur die Liste der geänderten Dateien mit `+`/`-`-Zählung.
+- `--` vor Dateipfaden: trennt Optionen/Commits von Pfaden.
+
+---
+
+### Frage 37
+
+> Ja, lass uns mit VS Code loslegen
+
+#### Antwort
+
+Anleitung für Commit und Push über die Source-Control-Ansicht (Seitenleiste, Symbol mit drei verbundenen Punkten, Kürzel `Ctrl+Shift+G`):
+
+1. Unter „Changes“ stehen die geänderten Dateien mit Buchstaben: `M` = modified, `U` = untracked (entspricht `??` im Terminal).
+2. Klick auf eine Datei öffnet den Diff nebeneinander (links alt, rechts neu).
+3. `+` neben einer Datei = `git add <datei>`; `+` neben „Changes“ = alle stagen. Danach erscheinen sie unter „Staged Changes“.
+4. Nachricht ins Feld „Message“ schreiben, dann ✓ „Commit“ = `git commit -m`.
+5. „Sync Changes“ = erst `git pull`, dann `git push` (gegen den verfolgten Branch `fork/main`).
+
+Zur Kontrolle danach im Terminal `git status -sb` und `git log --oneline -2`.
+
+#### Neue Begriffe
+
+- Source Control (VS Code): grafische Oberfläche für `status`, `add`, `commit`, `push`/`pull`.
+- `U` (VS Code) = untracked, `M` = modified, `A` = added (gestaged, neu).
+- Sync Changes: Pull und Push in einem Klick.
+
+---
+
 ## Lernfortschritt / nächste Themen
 
-- [ ] Was ist Git, was ist GitHub? (Unterschied)
+- [x] Was ist Git, was ist GitHub? (Unterschied)
 - [x] Repository, Working Directory, Staging Area, Commit
-- [ ] Die Source-Control-Ansicht in VS Code
+- [ ] Die Source-Control-Ansicht in VS Code (Sitzung 3, läuft)
 - [x] Erster eigener Commit (diese Datei + `AGENTS.md`)
 - [x] Git-Guide des Kurses gesichtet (`course/for_agents/AGENT_GIT_GUIDE.md`)
 - [x] Datenschutz: noreply-Adresse, Commits umschreiben (`rebase --exec`, `--amend`)
 - [x] Fork anlegen, Remote `fork` hinzufügen, erster Push
 - [x] Eds Updates holen (`git pull --no-rebase origin main`, Merge)
+- [x] Eigenen Fork im Browser erkunden (ahead, History, Blame)
 - [ ] Push / Pull, Remote, Branches
