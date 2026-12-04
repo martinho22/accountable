@@ -1179,6 +1179,164 @@ Der Commit war noch nicht gemacht (`git status -sb` zeigt noch ` M` und `??`), a
 
 ---
 
+### Frage 42
+
+> Fertig - ich hab den Commit nochmal in VS Code ausgeführt
+
+#### Antwort
+
+Geprüft: `916b186` ist oben, `main` ist sauber, `[ahead 1]` (noch nicht gepusht, ist für die Übung egal). Start der Branch-Übung:
+
+1. `git checkout -b uebung` → „Switched to a new branch 'uebung'“. Der neue Zettel zeigt auf denselben Commit wie `main` (`916b186`); noch ist nichts verschieden.
+2. `git branch` → `* uebung` und `main`. Das `*` ist gewandert.
+
+Hinweis: Weil Claude nach jeder Antwort protokolliert, sind `Chat.md`/`Chat-compact.md` schon wieder geändert. Diese uncommitteten Änderungen „reisen“ beim Branch-Wechsel mit. Lösung für die Übung: in `uebung` nur gezielt die Übungsdatei stagen (`git add <datei>` statt `-A`).
+
+In VS Code zeigt die Statusleiste unten links den aktiven Branch an (Klick darauf = Branch wechseln).
+
+#### Neue Begriffe
+
+- „Switched to a new branch“: Meldung nach `checkout -b`.
+- Statusleiste (VS Code): unten links steht der aktive Branch.
+
+---
+
+### Frage 43
+
+> Hat geklappt - alles ist so gewesen, wie Du es angekündigt hast. Hier noch der Screenshot der Statusleiste: Noch eine Frage: Ich hatte zuletzt den Commit in VS Code angelegt. Können wir das pushen dort nochmal wiederholen?
+
+![Git Graph und Statusleiste auf Branch uebung](images/06-git-graph-branch-uebung.png)
+
+#### Antwort
+
+Im Screenshot: Git Graph zeigt das Label `uebung` am obersten Commit (`916b186`), `fork/main` einen Commit darunter (= ahead 1). Statusleiste: `uebung*`, das `*` bedeutet uncommittete Änderungen. Das Wolken-Symbol mit Pfeil heißt **„Publish Branch“**: `uebung` existiert nur lokal, ein Klick würde ihn als neuen Branch öffentlich auf den Fork laden. Darum jetzt **nicht** klicken.
+
+Push von `main` über VS Code: geht nur, wenn man auf `main` steht (Sync Changes gilt immer für den aktiven Branch). Empfehlung: erst die Branch-Übung abschließen, `uebung` in `main` mergen, dann auf `main` per „Sync Changes“ pushen. So wird der Push gleich der krönende Abschluss und enthält auch die Übung.
+
+Nächster Schritt (in VS Code): neue Datei `ML/gitLEARN/branch-uebung.md` anlegen, speichern, in Source Control nur bei **dieser** Datei auf `+` klicken (gezieltes Stagen), committen.
+
+#### Neue Begriffe
+
+- `branch*` in der Statusleiste: Branch mit uncommitteten Änderungen.
+- Publish Branch: lokalen Branch erstmals auf ein Remote hochladen (`git push -u fork <branch>`).
+- Gezieltes Stagen: nur einzelne Dateien zum Commit vormerken (`+` an der Datei bzw. `git add <datei>`).
+
+---
+
+### Frage 44
+
+> Was meinst Du mit ...und main einen. in Deinem Kommentar "Danach müsste im Git Graph uebung zwei Commits über fork/main stehen und main einen. Ab dieser Stelle gehen die beiden Zettel getrennte Wege."
+
+![Git Graph nach dem ersten Commit auf uebung, ohne main-Label](images/07-git-graph-erster-branch-commit.png)
+
+#### Antwort
+
+Die Formulierung war unklar. Gemeint: Der Zettel `main` steht **einen** Commit über `fork/main` (auf `916b186`), `uebung` **zwei** (auf dem neuen `9932cb1`). Der VS-Code-Graph zeigt das `main`-Label aber gar nicht: Die Einstellung „Auto“ blendet nur den aktiven Branch und sein Remote ein. Im Terminal sieht man alle Zettel:
+
+```text
+git log --oneline --decorate -4 main uebung fork/main
+* 9932cb1 (HEAD -> uebung) Branch-Übung: erste Datei
+* 916b186 (main) Lernprotokoll: Fragen 38-41 …
+* 3035d8b (fork/main, fork/HEAD) Lernprotokoll: Fragen 31-37 …
+```
+
+Korrektur zu „getrennte Wege“: Noch ist es eine gerade Linie. `uebung` ist nur weitergerückt, `main` stehen geblieben. Eine echte Gabelung entsteht erst, wenn auch `main` einen eigenen neuen Commit bekommt.
+
+#### Neue Begriffe
+
+- `git log --decorate`: zeigt Branch-Namen (Zettel) neben den Commits; `HEAD -> uebung` = aktiver Branch.
+- Graph-Filter „Auto“ (VS Code): zeigt nur aktiven Branch plus Remote; über das Symbol daneben andere Branches einblenden.
+
+---
+
+### Frage 45
+
+> Hat geklappt, die Datei ist verschwunden – jetzt der Merge
+
+#### Antwort
+
+Stand geprüft: `HEAD -> main` auf `916b186`, `uebung` einen Commit weiter auf `9932cb1`. Merge-Befehl (immer **auf dem Ziel-Branch** ausführen, den anderen hereinholen): `git merge uebung`.
+
+Erwartet wird ein **Fast-forward**: Weil `main` seit der Abzweigung nichts Eigenes bekommen hat, muss Git nichts zusammenführen. Es schiebt den Zettel `main` einfach nach vorn auf `9932cb1`. Kein Merge-Commit. Unterschied zum Merge mit Eds Commits in Sitzung 2: Dort hatten **beide** Seiten neue Commits, also echte Gabelung → Merge-Commit nötig.
+
+```text
+Fast-forward:   main ──► 916b186 ──► 9932cb1   (Zettel rückt nur vor)
+Echter Merge:   beide Seiten neu → neuer Merge-Commit mit zwei Eltern
+```
+
+Danach: `git branch -d uebung` (Zettel wegwerfen, die Commits bleiben in `main`), Protokoll committen, auf `main` per VS Code „Sync Changes“ pushen.
+
+#### Neue Begriffe
+
+- `git merge <branch>`: holt einen anderen Branch in den aktiven Branch.
+- Fast-forward: Merge ohne Merge-Commit; der Zettel wird nur vorgeschoben.
+
+---
+
+### Frage 46
+
+> Claude, es sind jetzt ein paar Tage vergangen, bitte speichere alles wie gehabt und führe dann einen /clear aus, damit wir frisch starten können
+
+#### Antwort
+
+Lernstand gesichert (`Chat.md`, `Chat-compact.md`, Screenshots 06/07). Git-Stand beim Pausieren: Branch `main` auf `916b186` (ahead 1), Branch `uebung` auf `9932cb1` (noch **nicht** gemergt, Befehl `git merge uebung` steht aus), Protokolländerungen und zwei Bilder uncommittet. `/clear` ist ein Befehl, den nur der Lernende selbst eintippen kann (Claude kann ihn nicht auslösen). Neustart mit „Ich möchte meine Git-Lernsession fortsetzen“.
+
+#### Neue Begriffe
+
+- `/clear`: Claude-Code-Befehl, leert den Chat-Verlauf; der Lernstand bleibt in den Dateien erhalten.
+
+---
+
+## Sitzung 4 – 04.12.2026
+
+Start: Stand geprüft mit `git status -sb` und `git branch -vv`. Du bist auf `main` (ahead 1), `uebung` liegt bei `9932cb1`.
+
+### Frage 47
+
+> Was bedeutet bei git status -sb das -sb?
+
+#### Antwort
+
+`-sb` sind zwei zusammengeschriebene Kurz-Optionen: `-s` (`--short`) zeigt pro Datei nur eine kurze Zeile, `-b` (`--branch`) fügt die Branch-Zeile oben hinzu (`## main...fork/main [ahead 1]`). Ohne `-b` fehlt diese Zeile im Kurzformat. Einzelne Buchstaben-Optionen dürfen mit nur einem `-` hintereinander stehen. Ausgeschrieben: `git status --short --branch`.
+
+#### Neue Begriffe
+
+- `-s` / `--short`: Kurzformat von `git status`.
+- `-b` / `--branch`: Branch-Zeile im Kurzformat anzeigen.
+- Zusammengesetzte Optionen: `-sb` = `-s -b`.
+
+---
+
+### Frage 48
+
+> `! git merge uebung` (Übungsschritt: Branch `uebung` in `main` holen)
+
+#### Antwort
+
+Der Merge lief als **Fast-forward**: `Updating 916b186..9932cb1`. Der Zettel `main` rückte von `916b186` auf `9932cb1` vor, es entstand kein Merge-Commit, weil `uebung` direkt auf `main` aufbaute. `branch-uebung.md` ist jetzt auch auf `main` vorhanden (`create mode 100644`). `main` ist damit 2 Commits vor `fork/main` (noch nicht gepusht). Der Branch `uebung` existiert noch und zeigt auf denselben Commit wie `main`.
+
+#### Neue Begriffe
+
+- `Updating A..B`: Git schiebt den Branch von Commit A auf Commit B.
+
+---
+
+### Frage 49
+
+> `! git log --oneline --decorate -5` und `! git branch -d uebung` (Übungsschritte: Ergebnis ansehen, Branch aufräumen)
+
+#### Antwort
+
+`git log --oneline --decorate` zeigte `9932cb1 (HEAD -> main, uebung)`: zwei Zettel am selben Commit, die Historie ist eine gerade Linie (kein Merge-Commit). `fork/main` und `fork/HEAD` hingen bei `3035d8b`, `main` war also 2 Commits voraus. Danach `git branch -d uebung`: `Deleted branch uebung (was 9932cb1)`. Es wird nur der Zettel gelöscht, die Commits und `branch-uebung.md` bleiben in `main`. Kleines `-d` löscht nur gemergte Branches (sicher), großes `-D` erzwingt. Wiederherstellen ginge mit `git branch uebung 9932cb1`. **Übung 4 (Branches) damit abgeschlossen.**
+
+#### Neue Begriffe
+
+- `HEAD -> main`: `HEAD` zeigt auf den Branch `main` (aktiv).
+- `fork/main`: Zettel für den Stand des Forks auf GitHub, bewegt sich erst beim Push.
+- `git branch -d` / `-D`: gemergten Branch löschen / Löschen erzwingen.
+
+---
+
 ## Lernfortschritt / nächste Themen
 
 - [x] Was ist Git, was ist GitHub? (Unterschied)
@@ -1190,4 +1348,5 @@ Der Commit war noch nicht gemacht (`git status -sb` zeigt noch ` M` und `??`), a
 - [x] Fork anlegen, Remote `fork` hinzufügen, erster Push
 - [x] Eds Updates holen (`git pull --no-rebase origin main`, Merge)
 - [x] Eigenen Fork im Browser erkunden (ahead, History, Blame)
-- [ ] Push / Pull, Remote, Branches
+- [ ] Branches: anlegen, wechseln, committen erledigt; Merge, Branch löschen, Push offen
+- [ ] Push / Pull, Remote
