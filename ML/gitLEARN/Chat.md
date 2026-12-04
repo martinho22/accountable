@@ -1370,6 +1370,69 @@ Aufräumen: „File: Revert File“ auf dem normalen Tab, Diff-Tab schließen, *
 
 ---
 
+### Frage 51
+
+> `! git push` und `! git diff 3024930 5fc2a2a -- course/for_agents/AGENT_GIT_GUIDE.md` (Übungsschritte: Push, Eds Änderung am Git-Guide ansehen)
+
+#### Antwort
+
+Vorher zeigte `git status -sb` noch `[ahead 4]`: „Sync Changes“ war nicht durchgelaufen. `git push` brachte `3035d8b..e2b96f9  main -> main`, der Fork ist jetzt auf dem Stand von `e2b96f9`.
+
+`git diff A B -- <pfad>` zeigte Eds Änderung am Git-Guide in drei Hunks: (1) In `community_contributions/` darf nur Markdown liegen (Screenshots, Code, Config bleiben im Fork; Skripte als Codeblock), weil Eds CI-Prüfungen Code und Config überall im Repo linten. (2) Skripte von Subagenten und Hooks als Codeblock in einer kurzen `README.md` oder als Link auf den Fork. (3) Nach `git push fork <branch>` bietet GitHub den Button „Compare & pull request“ an; er kann ignoriert werden, weil der PR an Eds Repo ginge. `&lt;` in der Ausgabe ist nur die Anzeige von `<`.
+
+#### Neue Begriffe
+
+- `git diff A B -- <pfad>`: Unterschied einer Datei zwischen zwei Commits.
+- `---` / `+++`: alte / neue Version im Diff-Kopf.
+- `-` / `+` am Zeilenanfang: entfernte / hinzugefügte Zeile.
+- Kontextzeilen: unveränderte Zeilen im Hunk.
+
+---
+
+### Frage 52
+
+> Was ich noch nicht verstehe: Du schreibst: „Der Fork auf GitHub ist von 3035d8b auf e2b96f9 vorgerückt.“ Aber warum ist der nächste Befehl „git diff 3024930 5fc2a2a -course/for_agents/AGENT_GIT_GUIDE.md“? Warum unterscheiden sich die Nummern? Bezieht sich das eine Nummernpaar auf git und das andere auf GitHub? Sind das Nummern von Forks oder Commits?
+
+#### Antwort
+
+Alle Nummern sind **Commit-Hashes**, unabhängig davon, ob der Commit lokal oder auf GitHub liegt. Die zwei Paare haben unterschiedliche Aufgaben:
+
+- `3035d8b → e2b96f9` (beim `git push`): alte und neue Spitze von `fork/main`. Git zeigt sie automatisch an.
+- `3024930` und `5fc2a2a` (beim `git diff`): zwei Vergleichspunkte, die selbst gewählt werden. `3024930` ist der eigene Protokoll-Commit vom 27.11. **vor** Eds Updates, `5fc2a2a` der Merge-Commit vom selben Tag, der Eds Updates geholt hat. Der Diff zeigt also, was mit Eds Update neu in die Dateien kam.
+
+Nachgeschlagen mit `git log -1 --format=… <hash>`. Außerdem steht `origin/main` bei `75e4482` („Sharing: only Markdown in community_contributions, and no PR needed after the Day 4 CI pushes“). Ob Ed seit dem Pull weitere Commits hat, zeigt `git fetch origin` und danach `git log --oneline HEAD..origin/main`. Schreibweise: vor dem Pfad stehen zwei Striche mit Leerzeichen (`-- course/…`), nicht `-course/…`.
+
+#### Neue Begriffe
+
+- Commit-Hash als Vergleichspunkt: Bei `git diff A B` wählt man selbst, welche zwei Stände verglichen werden.
+- `git log -1 --format='%h %an %ad %s' <hash>`: Einen Commit gezielt nachschlagen.
+- `origin/HEAD`: Zettel für die Standard-Spitze des Remotes `origin`.
+
+---
+
+### Frage 53
+
+> `! git fetch origin`, `! git log --oneline HEAD..origin/main`, Gegenprobe `git log --oneline origin/main..HEAD` (Übungsschritte: Hat Ed Neues? Was habe ich zusätzlich?)
+
+#### Antwort
+
+`git fetch origin` ohne Ausgabe: Es gab nichts Neues zu holen, `origin/main` blieb bei `75e4482`. `git log --oneline HEAD..origin/main` war leer: Alles von Ed steckt schon im eigenen `main`. Die Gegenprobe `git log --oneline origin/main..HEAD` zeigte **12 Commits**, alle eigene Lern-Commits von `845b726` („Day 2 setup by ML“) bis `e2b96f9`, dazwischen der Merge-Commit `5fc2a2a` vom ersten `git pull`. Eds Commits fehlen in der Liste, weil sie schon in `origin/main` liegen.
+
+Merkregel für die Vorab-Prüfung vor einem Pull:
+
+| Befehl | Zeigt |
+| --- | --- |
+| `git log HEAD..origin/main` | Was Ed hat und ich nicht (zum Holen) |
+| `git log origin/main..HEAD` | Was ich habe und Ed nicht (eigene Commits) |
+
+#### Neue Begriffe
+
+- `git fetch origin`: Neuigkeiten vom Remote holen, ohne den eigenen Branch zu ändern. Keine Ausgabe heißt: nichts Neues.
+- `git log A..B`: Commits, die in B stecken, aber nicht in A. Gegenstück: `git log B..A`.
+- `wc -l`: Zeilen zählen (hier: Anzahl der Commits).
+
+---
+
 ## Lernfortschritt / nächste Themen
 
 - [x] Was ist Git, was ist GitHub? (Unterschied)

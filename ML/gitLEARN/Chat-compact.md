@@ -36,16 +36,16 @@ Commit, Hash, Branch, Merge, Merge-Commit, Pull Request, Fork, Remote, `origin`,
 
 - `origin` = `github.com/ed-donner/accountable` (Ed, nur holen).
 - `fork` = `github.com/martinho22/accountable` (eigener Fork, öffentlich).
-- Lokales `main` verfolgt `fork/main` (`-u`). Letzter Push: `3035d8b`. `main` = `916b186` (ahead 1). Branch `uebung` ist gemergt und gelöscht. Uncommittet: Protokolländerungen, Bilder 06/07.
+- Lokales `main` verfolgt `fork/main` (`-u`). Letzter Push: `e2b96f9` (Fork auf dem Stand von `main`). Branch `uebung` ist gemergt und gelöscht. Uncommittet: Protokolländerungen (Fragen 51–53).
 
 ## Offene Punkte
 
 - `AGENTS.md`-Änderung nicht in einen PR ans Kurs-Repo mitschicken.
-- Eds Änderung an `course/for_agents/AGENT_GIT_GUIDE.md` (8 Zeilen) ansehen: `git diff 3024930 5fc2a2a -- course/for_agents/AGENT_GIT_GUIDE.md`.
+- PRs ans Kurs-Repo: in `community_contributions/` nur Markdown (Eds Git-Guide, Frage 51); Button „Compare & pull request“ nach Push ignorieren.
 
 ## Nächste Schritte (Sitzung 4)
 
-Start: Der Lernende sagt „Ich möchte meine Git-Lernsession fortsetzen“. Nächste Frage: 51. Sitzung 4: Frage 47 (`-sb`), `git merge uebung` als Fast-forward, `git log --decorate` gelesen, `git branch -d uebung` erledigt (Übung 4 fertig), Frage 50 (VS-Code-Speicherkonflikt gelöst). Offen: Protokoll committen, Push per „Sync Changes“.
+Start: Der Lernende sagt „Ich möchte meine Git-Lernsession fortsetzen“. Nächste Frage: 54. Sitzung 4 (Push `e2b96f9` erledigt, Eds Git-Guide-Diff = Frage 51, Hash-Paare = Frage 52, `fetch` + `A..B` in beide Richtungen = Frage 53: Ed hat nichts Neues, wir haben 12 eigene Commits): Frage 47 (`-sb`), `git merge uebung` als Fast-forward, `git log --decorate` gelesen, `git branch -d uebung` erledigt (Übung 4 fertig), Frage 50 (VS-Code-Speicherkonflikt gelöst). Offen: Protokoll committen und pushen (Fragen 51–53).
 
 1. ~~Aufwärmen~~ erledigt (Commit, `--amend`, Push).
 2. ~~Fork im Browser erkunden~~ erledigt: `github.com/martinho22/accountable` („X commits ahead of ed-donner/accountable:main“, Commits, Ordner `ML/`).
