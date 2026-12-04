@@ -11,7 +11,7 @@ Zuletzt aktualisiert: 04.12.2026 (Sitzung 4 läuft, nächste Frage: 48)
 
 ## Bisher erledigt / gelernt
 
-- **Sitzung 1:** Lern-Setup (`Chat.md`, diese Datei, Regel in `AGENTS.md`), Screenshots (nach `images/`, nächste Nummer 08), Git Graph, Explorer-Farben, Working Directory → Staging → Commit → Push, `git add -A`. **Übung 1:** erster Commit.
+- **Sitzung 1:** Lern-Setup (`Chat.md`, diese Datei, Regel in `AGENTS.md`), Screenshots (nach `images/`, nächste Nummer 09), Git Graph, Explorer-Farben, Working Directory → Staging → Commit → Push, `git add -A`. **Übung 1:** erster Commit.
 - **Sitzung 2 (Fragen 10–26):**
   - `course/for_agents/AGENT_GIT_GUIDE.md` gesichtet: `origin` = Ed, Remote `fork` = eigener Fork; PRs nur aus neuem Branch ab `origin/main` mit Dateien in `community_contributions/`; Updates mit `git pull --no-rebase origin main`; Kurs nutzt `git checkout`.
   - Datenschutz: noreply-Adresse auf GitHub aktiviert, **global und lokal** in `git config user.email` gesetzt („lokal schlägt global“). Alte Commits mit `git rebase origin/main --autostash --exec "git commit --amend --no-edit --reset-author"` umgeschrieben. Anmeldedaten liegen im macOS-Schlüsselbund (`osxkeychain`), Browser-Anmeldung über VS Code (`GIT_ASKPASS`).
@@ -26,9 +26,11 @@ Zuletzt aktualisiert: 04.12.2026 (Sitzung 4 läuft, nächste Frage: 48)
   - **Übung 3:** Commit und Push über VS Code Source Control (+, ✓, „Sync Changes“). IDE-Anzeige „In <Datei>“ = Claude sieht die offene Datei. Integriertes VS-Code-Terminal ist gleichwertig zu `!`.
   - **Branches (Übung 4, läuft):** Branch = beweglicher Zettel auf einen Commit, `HEAD` = aktiver Branch. `git branch (-a)` zeigt nur an; `git checkout -b uebung` angelegt; `branch-uebung.md` gezielt gestagt und auf `uebung` committet (`9932cb1`); `git checkout main` → Datei verschwindet (Zauber bestätigt). Merge per Fast-forward erledigt (Sitzung 4).
 
+- **Sitzung 4 (ab Frage 47):** `-sb` = `--short --branch`. Übung 4 abgeschlossen: `git merge uebung` (Fast-forward), `git log --oneline --decorate` gelesen, `git branch -d uebung`. **VS-Code-Speicherkonflikt:** Claude schreibt direkt auf die Festplatte; ist der Tab „dirty“ (weißer Punkt), fragt VS Code „Resolve save conflict“. Richtig: **Revert** (nicht Overwrite, nicht `Cmd+S`). Compare-Ansichten: „File: Compare Active File with Saved“, „Select for Compare“, Source Control, Timeline.
+
 ## Bekannte Begriffe
 
-Commit, Hash, Branch, Merge, Merge-Commit, Pull Request, Fork, Remote, `origin`, `fork`, `origin/main`, `origin/main..main`, upstream (`-u`), `FETCH_HEAD`, Working Directory, Staging Area, `.gitignore`, `detached HEAD`, `git status (-sb)/add/diff/restore/commit (--amend)/log (--format)/fetch/pull (--no-rebase)/push/grep/reflog/rebase/remote (add, -v)/config (--global, --show-origin)`, Credential Helper, Token, noreply-Adresse, `&&`, `create mode 100644`, `[ahead 1]`, `!`-Präfix (Bash-Modus), `git log A..B`, History, Blame, `git blame -L`, `git show (--stat, -- <pfad>)`, Diff, Hunk, Source Control, Sync Changes, IDE-Kontext, Branch, `HEAD`, `git branch (-a, <name>, -d)`, `git checkout -b`, Publish Branch, `branch*`, `git log --decorate`, `git merge`, Fast-forward, `-s`/`--short`, `-b`/`--branch`, zusammengesetzte Optionen (`-sb`)
+Commit, Hash, Branch, Merge, Merge-Commit, Pull Request, Fork, Remote, `origin`, `fork`, `origin/main`, `origin/main..main`, upstream (`-u`), `FETCH_HEAD`, Working Directory, Staging Area, `.gitignore`, `detached HEAD`, `git status (-sb)/add/diff/restore/commit (--amend)/log (--format)/fetch/pull (--no-rebase)/push/grep/reflog/rebase/remote (add, -v)/config (--global, --show-origin)`, Credential Helper, Token, noreply-Adresse, `&&`, `create mode 100644`, `[ahead 1]`, `!`-Präfix (Bash-Modus), `git log A..B`, History, Blame, `git blame -L`, `git show (--stat, -- <pfad>)`, Diff, Hunk, Source Control, Sync Changes, IDE-Kontext, Branch, `HEAD`, `git branch (-a, <name>, -d)`, `git checkout -b`, Publish Branch, `branch*`, `git log --decorate`, `git merge`, Fast-forward, `-s`/`--short`, `-b`/`--branch`, zusammengesetzte Optionen (`-sb`), Save Conflict, Dirty, Revert/Overwrite/Compare, Timeline
 
 ## Repo-Situation
 
@@ -43,7 +45,7 @@ Commit, Hash, Branch, Merge, Merge-Commit, Pull Request, Fork, Remote, `origin`,
 
 ## Nächste Schritte (Sitzung 4)
 
-Start: Der Lernende sagt „Ich möchte meine Git-Lernsession fortsetzen“. Nächste Frage: 50. Sitzung 4: Frage 47 (`-sb`), `git merge uebung` als Fast-forward, `git log --decorate` gelesen, `git branch -d uebung` erledigt (Übung 4 fertig). `main` = `9932cb1`, ahead 2, nicht gepusht. Offen: Protokoll committen, Push per „Sync Changes“.
+Start: Der Lernende sagt „Ich möchte meine Git-Lernsession fortsetzen“. Nächste Frage: 51. Sitzung 4: Frage 47 (`-sb`), `git merge uebung` als Fast-forward, `git log --decorate` gelesen, `git branch -d uebung` erledigt (Übung 4 fertig), Frage 50 (VS-Code-Speicherkonflikt gelöst). Offen: Protokoll committen, Push per „Sync Changes“.
 
 1. ~~Aufwärmen~~ erledigt (Commit, `--amend`, Push).
 2. ~~Fork im Browser erkunden~~ erledigt: `github.com/martinho22/accountable` („X commits ahead of ed-donner/accountable:main“, Commits, Ordner `ML/`).

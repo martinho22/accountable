@@ -1337,6 +1337,39 @@ Der Merge lief als **Fast-forward**: `Updating 916b186..9932cb1`. Der Zettel `ma
 
 ---
 
+### Frage 50
+
+> Ich nehme den Weg über VS Code Source Control. Leider gab es einen Fehler: Chat-compact.md (in file) + Chat-compact.md (in Visual Studio Code) - Resolve save conflict
+
+Folgefragen: Wie komme ich aus der Compare-Ansicht heraus? Wie komme ich wieder hinein? Wie erzeuge ich eine Compare-Ansicht? Dazu ein Screenshot der geöffneten Editoren.
+
+![Open Editors mit zwei Tabs von Chat-compact.md, 1 unsaved](images/08-vscode-open-editors-speicherkonflikt.png)
+
+#### Antwort
+
+Ursache: Claude hat `Chat-compact.md` direkt auf der Festplatte geändert, in VS Code war die Datei aber mit ungespeicherten Änderungen offen. Eine unveränderte offene Datei lädt VS Code still neu; ein „dirty“ Puffer (weißer Punkt) löst dagegen den Dialog „Resolve save conflict“ aus. Buttons: **Compare** (beide Versionen ansehen), **Revert** (Editor-Version verwerfen, Festplatte laden), **Overwrite** (Editor-Version über die Festplatte schreiben, hier falsch). Richtig wäre Revert gewesen. Die Compare-Ansicht ist nur ein Tab und lässt sich mit x oder `Cmd+W` ohne Folgen schließen. Der Commit über Source Control enthielt trotzdem die richtige (Festplatten-)Version, was `grep` und `git status -sb` (ahead 3, sauber) bestätigten.
+
+Im Screenshot: „1 unsaved“ zeigt, dass es nur **einen** ungespeicherten Puffer gibt. Der Tab `Chat-compact.md (Working Tree)` ist die Diff-Ansicht aus Source Control, die rechte Seite ist derselbe Puffer wie im normalen Tab, daher zeigen beide den Punkt.
+
+Compare-Ansichten erzeugen:
+
+- Editor gegen Festplatte: `Cmd+Shift+P` → „File: Compare Active File with Saved“.
+- Zwei Dateien: Explorer, Rechtsklick → „Select for Compare“, dann bei der zweiten Datei „Compare with Selected“.
+- Gegen letzten Commit: in Source Control auf die geänderte Datei klicken.
+- Frühere Stände: Explorer-Bereich „Timeline“, Eintrag anklicken.
+
+Aufräumen: „File: Revert File“ auf dem normalen Tab, Diff-Tab schließen, **nicht** `Cmd+S` drücken.
+
+#### Neue Begriffe
+
+- Save Conflict: Datei auf der Festplatte änderte sich, während der Editor ungespeicherte Änderungen hielt.
+- Dirty (weißer Punkt im Tab): Editor-Inhalt ist nicht gespeichert.
+- Revert / Overwrite / Compare: die drei Auswege im Dialog.
+- Working-Tree-Diff: Vergleich Arbeitsverzeichnis gegen letzten Commit (Source Control).
+- Open Editors, Timeline: Bereiche in der Explorer-Seitenleiste.
+
+---
+
 ## Lernfortschritt / nächste Themen
 
 - [x] Was ist Git, was ist GitHub? (Unterschied)
