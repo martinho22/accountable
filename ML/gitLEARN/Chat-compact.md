@@ -11,7 +11,7 @@ Zuletzt aktualisiert: 04.12.2026 (Sitzung 4 läuft, nächste Frage: 48)
 
 ## Bisher erledigt / gelernt
 
-- **Sitzung 1:** Lern-Setup (`Chat.md`, diese Datei, Regel in `AGENTS.md`), Screenshots (nach `images/`, nächste Nummer 09), Git Graph, Explorer-Farben, Working Directory → Staging → Commit → Push, `git add -A`. **Übung 1:** erster Commit.
+- **Sitzung 1:** Lern-Setup (`Chat.md`, diese Datei, Regel in `AGENTS.md`), Screenshots (nach `images/`, nächste Nummer 10), Git Graph, Explorer-Farben, Working Directory → Staging → Commit → Push, `git add -A`. **Übung 1:** erster Commit.
 - **Sitzung 2 (Fragen 10–26):**
   - `course/for_agents/AGENT_GIT_GUIDE.md` gesichtet: `origin` = Ed, Remote `fork` = eigener Fork; PRs nur aus neuem Branch ab `origin/main` mit Dateien in `community_contributions/`; Updates mit `git pull --no-rebase origin main`; Kurs nutzt `git checkout`.
   - Datenschutz: noreply-Adresse auf GitHub aktiviert, **global und lokal** in `git config user.email` gesetzt („lokal schlägt global“). Alte Commits mit `git rebase origin/main --autostash --exec "git commit --amend --no-edit --reset-author"` umgeschrieben. Anmeldedaten liegen im macOS-Schlüsselbund (`osxkeychain`), Browser-Anmeldung über VS Code (`GIT_ASKPASS`).
@@ -45,7 +45,7 @@ Commit, Hash, Branch, Merge, Merge-Commit, Pull Request, Fork, Remote, `origin`,
 
 ## Nächste Schritte (Sitzung 4)
 
-Start: Der Lernende sagt „Ich möchte meine Git-Lernsession fortsetzen“. Nächste Frage: 54. Sitzung 4 (Push `e2b96f9` erledigt, Eds Git-Guide-Diff = Frage 51, Hash-Paare = Frage 52, `fetch` + `A..B` in beide Richtungen = Frage 53: Ed hat nichts Neues, wir haben 12 eigene Commits): Frage 47 (`-sb`), `git merge uebung` als Fast-forward, `git log --decorate` gelesen, `git branch -d uebung` erledigt (Übung 4 fertig), Frage 50 (VS-Code-Speicherkonflikt gelöst). Offen: Protokoll committen und pushen (Fragen 51–53).
+Start: Der Lernende sagt „Ich möchte meine Git-Lernsession fortsetzen“. Nächste Frage: 57 (Frage 55: `HEAD -> main` wiederholt; Frage 56: `git branch -a`, `gabel` gelöscht). Gabel-Übung gemacht (Frage 54: echter Merge `0b875a0`); Push steht aus. Lokal nur noch `main`. Sitzung 4 (Push `e2b96f9` erledigt, Eds Git-Guide-Diff = Frage 51, Hash-Paare = Frage 52, `fetch` + `A..B` in beide Richtungen = Frage 53: Ed hat nichts Neues, wir haben 12 eigene Commits): Frage 47 (`-sb`), `git merge uebung` als Fast-forward, `git log --decorate` gelesen, `git branch -d uebung` erledigt (Übung 4 fertig), Frage 50 (VS-Code-Speicherkonflikt gelöst). Offen: Protokoll committen und pushen (Fragen 51–53).
 
 1. ~~Aufwärmen~~ erledigt (Commit, `--amend`, Push).
 2. ~~Fork im Browser erkunden~~ erledigt: `github.com/martinho22/accountable` („X commits ahead of ed-donner/accountable:main“, Commits, Ordner `ML/`).

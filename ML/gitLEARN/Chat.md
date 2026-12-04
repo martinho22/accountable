@@ -1433,6 +1433,71 @@ Merkregel für die Vorab-Prüfung vor einem Pull:
 
 ---
 
+### Frage 54
+
+> Gabelung mit echtem Merge-Commit üben (Schritte: `git checkout -b gabel`, je ein Commit auf `gabel` und `main`, `git merge gabel --no-edit`, `git log --oneline --graph --decorate -6`)
+
+#### Antwort
+
+Beide Branches änderten je eine **andere** Datei, deshalb gab es keine Konflikte, aber auch keinen Fast-forward. `git merge gabel --no-edit` meldete `Merge made by the 'ort' strategy.`: Git legte den **Merge-Commit** `0b875a0 Merge branch 'gabel'` mit zwei Eltern an (`87ce337` von `main`, `bbc0e0b` von `gabel`). Der Graph zeigte die Gabelung ab dem Abzweigpunkt `2d93499`:
+
+```text
+*   0b875a0 (HEAD -> main) Merge branch 'gabel'
+|\
+| * bbc0e0b (gabel) Gabel: Datei A
+* | 87ce337 Gabel: Datei B
+|/
+* 2d93499 Lernprotokoll: Fragen 51-53 (git diff, fetch, A..B)
+```
+
+Unterschied: Fast-forward = gerade Linie, nur der Zettel rückt vor. Echter Merge = beide Seiten haben Neues, es entsteht ein Merge-Commit. `fork/main` blieb bei `e2b96f9` (nur lokal). Aufräumen steht aus: `git branch -d gabel`.
+
+Dieselbe Gabelung im VS-Code-Graph (Source Control): oben der Merge-Commit „Merge branch 'gabel'“ (Zettel `main`, „Outgoing Changes“), darunter die zwei Seitenarme „Gabel: Datei A“ und „Gabel: Datei B“, die im Abzweigpunkt „Lernprotokoll: Fragen 51-53“ zusammenlaufen. Weiter unten `fork/main` (Stand des Forks) und `origin/main` (Ed) mit seinen Merges von Pull Requests. Die Statusleiste zeigt `main*` und `0↓ 4↑` (nichts zu holen, 4 Commits zu pushen).
+
+![VS-Code-Graph mit der Gabelung und dem Merge-Commit](images/09-vscode-graph-gabel-merge.png)
+
+#### Neue Begriffe
+
+- Echter Merge / Merge-Commit mit zwei Eltern: entsteht, wenn beide Branches seit dem Abzweigpunkt eigene Commits haben.
+- `ort` strategy: Standard-Algorithmus, der beide Seiten zusammenführt.
+- `--no-edit`: Standard-Merge-Nachricht übernehmen, kein Editor.
+- `git log --graph`: Zeichnet die Verzweigungen (`|\`, `|/`, `*`) im Terminal.
+- Abzweigpunkt: gemeinsamer Vorfahre, ab dem sich zwei Branches trennen.
+
+---
+
+### Frage 55
+
+> Kleine Erinnerung: Was heißt nochmal (HEAD -> main)? Ist HEAD in dem Fall die Erinnerung, dass ich mich gerade im main-Branch befinde?
+
+#### Antwort
+
+Ja. `HEAD` ist die Markierung „Hier bist du gerade“ und bestimmt, wohin der nächste Commit geht. `HEAD -> main` heißt: `HEAD` zeigt auf den Branch `main`, du bist auf `main`. Zwei Ebenen: `HEAD` → `main` → Commit. Nicht aktive Branches (z. B. `gabel` im Graph) tragen kein `HEAD`; auf `gabel` stand `(HEAD -> gabel)`. Beim `detached HEAD` zeigt `HEAD` direkt auf einen Commit statt auf einen Branch.
+
+#### Neue Begriffe
+
+- `HEAD -> <branch>`: aktiver Branch (Pfeil = „zeigt auf“).
+
+---
+
+### Frage 56
+
+> Das heißt, auch wenn gemerged wurde, existieren die Branches gabel, aber auch uebung von vorhin noch, richtig? Wie kann ich mir nochmal alle Branches abrufen und es macht ja nun auch Sinn, neben gabel auch uebung zu löschen, korrekt?
+
+(Folgeschritt: `! git branch -d gabel`)
+
+#### Antwort
+
+Nach einem Merge bleibt der Branch bestehen, bis man ihn löscht. `gabel` existierte noch, `uebung` aber nicht mehr (schon in Frage 49 mit `git branch -d uebung` gelöscht). Branches abrufen: `git branch` (lokal), `git branch -vv` (mit Commit und Gegenstelle), `git branch -a` (zusätzlich `remotes/…`). Bei Ed liegen viele `…-end`-Branches (`week1day2-end` bis `week2day5-end`), nur lesbar. Gemergte Branches zu löschen ist sinnvoll, weil ihre Commits in `main` stecken. `git branch -d gabel` → `Deleted branch gabel (was bbc0e0b)`. Der Commit bleibt als Elternteil des Merge-Commits erhalten; Wiederherstellen mit `git branch gabel bbc0e0b`.
+
+#### Neue Begriffe
+
+- `git branch -vv`: Branches mit Commit und Gegenstelle.
+- `remotes/origin/…`: Zettel für Branches auf dem Remote.
+- `…-end`-Branches: Eds Kurs-Stände am Ende eines Kurstags.
+
+---
+
 ## Lernfortschritt / nächste Themen
 
 - [x] Was ist Git, was ist GitHub? (Unterschied)
